@@ -20,7 +20,8 @@ for name,src,programs,evidence,debug,dependencies,count in groups:
         selected += list((ROOT/'evidence/listings').glob(prog+'.dis.txt'))
     if name!='04_conversion':selected.append(ROOT/f'reports/{name}.pdf')
     intro=f'''汇编语言课程作业提交包：{name}
-姓名、学号：（提交前填写）
+姓名：丁子峻
+学号：2454357
 源码使用 8086 指令、MASM 语法，运行目标为 16 位 DOS。
 目录说明：src 源程序，bin 已验证 EXE，reports 实验报告，evidence 真实运行/反汇编记录。
 程序：{', '.join(programs)}

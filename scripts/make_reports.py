@@ -38,6 +38,7 @@ def table(rows,widths=None):
     story.append(t);story.append(Spacer(1,8))
 def title(n,t):
     p(f'第 {n} 次作业 | {t}','title')
+    p('姓名：丁子峻    学号：2454357','small')
     p('汇编语言及系统程序设计  /  8086 · DOS  /  2026-10-22','sub')
 def footer(canvas,doc):
     canvas.saveState();w,ht=A4
@@ -46,7 +47,7 @@ def footer(canvas,doc):
     canvas.drawString(40,27,'汇编语言课程实验 · AI 辅助生成与实际运行验证')
     canvas.drawRightString(w-40,27,str(doc.page));canvas.restoreState()
 def save(name):
-    doc=SimpleDocTemplate(str(OUT/name),pagesize=A4,leftMargin=40,rightMargin=40,topMargin=38,bottomMargin=55,title=name,author='Assembly coursework')
+    doc=SimpleDocTemplate(str(OUT/name),pagesize=A4,leftMargin=40,rightMargin=40,topMargin=38,bottomMargin=55,title=name,author='丁子峻（2454357）')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
 
 title(1,'Hello World')
