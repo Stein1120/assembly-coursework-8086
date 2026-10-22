@@ -1,0 +1,39 @@
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+DGROUP . . . . . . . . . . . . .        GROUP
+STACK  . . . . . . . . . . . . .        16 Bit   0000     Para    Stack   'STACK'
+_DATA  . . . . . . . . . . . . .        16 Bit   000F     Word    Public  'DATA'
+_TEXT  . . . . . . . . . . . . .        16 Bit   0011     Word    Public  'CODE'
+
+
+
+Procedures:
+
+                N a m e                 Type     Value    Attr
+
+
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .        Number   0000h
+@DataSize  . . . . . . . . . . .        Number   0000h
+@Interface . . . . . . . . . . .        Number   0000h
+@Model . . . . . . . . . . . . .        Number   0002h
+@code  . . . . . . . . . . . . .        Text     _TEXT
+@data  . . . . . . . . . . . . .        Text     DGROUP
+Hello  . . . . . . . . . . . . .        Byte     0000     _DATA	
+__8086__ . . . . . . . . . . . .        Number   0001h
+__8087__ . . . . . . . . . . . .        Number   0001h
+__FPI__  . . . . . . . . . . . .        Number   0001h
+__NT__ . . . . . . . . . . . . .        Number   0001h
+__SMALL__  . . . . . . . . . . .        Number   0001h
+__WASM__ . . . . . . . . . . . .        Number   0514h
+start  . . . . . . . . . . . . .        L Near   0000     _TEXT	
+

@@ -1,0 +1,24 @@
+Module: C:\Users\Lenovo\Documents\Codex\2026-10-22\gen\outputs\assembly-course\src\01_hello\hello.asm
+GROUP: 'DGROUP' _DATA,STACK
+
+Segment: _TEXT WORD USE16 00000012 bytes
+0000  B8 00 00				mov		ax,DGROUP
+0003  8E D8				mov		ds,ax
+0005  8D 16 00 00			lea		dx,DGROUP:L$1
+0009  B4 09				mov		ah,0x09
+000B  CD 21				int		0x21
+000D  B8 00 4C				mov		ax,0x4c00
+0010  CD 21				int		0x21
+
+Routine Size: 18 bytes,    Routine Base: _TEXT + 0000
+
+No disassembly errors
+
+Segment: _DATA WORD USE16 0000000F bytes
+0000				L$1:
+0000  48 65 6C 6C 6F 20 77 6F 72 6C 64 21 0D 0A 24    Hello world!..$
+
+Segment: STACK PARA USE16 00000200 bytes
+
+BSS Size: 512 bytes
+
