@@ -1,0 +1,67 @@
+-u cs:0010 008c
+0E02:0010 50                PUSH    AX
+0E02:0011 B81600            MOV     AX,0016
+0E02:0014 E87C00            CALL    0093
+0E02:0017 58                POP     AX
+0E02:0018 53                PUSH    BX
+0E02:0019 51                PUSH    CX
+0E02:001A 52                PUSH    DX
+0E02:001B 56                PUSH    SI
+0E02:001C 57                PUSH    DI
+0E02:001D 55                PUSH    BP
+0E02:001E 89E5              MOV     BP,SP
+0E02:0020 81EC0800          SUB     SP,0008
+0E02:0024 8946F8            MOV     [BP-08],AX
+0E02:0027 C746FE0000        MOV     WORD PTR [BP-02],0000
+0E02:002C C746FC0100        MOV     WORD PTR [BP-04],0001
+0E02:0031 E90000            JMP     0034
+0E02:0034 8B46FC            MOV     AX,[BP-04]
+0E02:0037 3B46F8            CMP     AX,[BP-08]
+0E02:003A 770B              JA      0047
+0E02:003C 8B46FC            MOV     AX,[BP-04]
+0E02:003F 0146FE            ADD     [BP-02],AX
+0E02:0042 FF46FC            INC     WORD PTR [BP-04]
+0E02:0045 EBED              JMP     0034
+0E02:0047 8B46FE            MOV     AX,[BP-02]
+0E02:004A 8946FA            MOV     [BP-06],AX
+0E02:004D 8B46FA            MOV     AX,[BP-06]
+0E02:0050 89EC              MOV     SP,BP
+0E02:0052 5D                POP     BP
+0E02:0053 5F                POP     DI
+0E02:0054 5E                POP     SI
+0E02:0055 5A                POP     DX
+0E02:0056 59                POP     CX
+0E02:0057 5B                POP     BX
+0E02:0058 C3                RET
+0E02:0059 B81400            MOV     AX,0014
+0E02:005C E83400            CALL    0093
+0E02:005F 53                PUSH    BX
+0E02:0060 51                PUSH    CX
+0E02:0061 52                PUSH    DX
+0E02:0062 56                PUSH    SI
+0E02:0063 57                PUSH    DI
+0E02:0064 55                PUSH    BP
+0E02:0065 89E5              MOV     BP,SP
+0E02:0067 81EC0200          SUB     SP,0002
+0E02:006B B86400            MOV     AX,0064
+0E02:006E E89FFF            CALL    0010
+0E02:0071 50                PUSH    AX
+0E02:0072 B82200            MOV     AX,0022
+0E02:0075 50                PUSH    AX
+0E02:0076 E84C00            CALL    00C5
+0E02:0079 83C404            ADD     SP,+04
+0E02:007C C746FE0000        MOV     WORD PTR [BP-02],0000
+0E02:0081 8B46FE            MOV     AX,[BP-02]
+0E02:0084 89EC              MOV     SP,BP
+0E02:0086 5D                POP     BP
+0E02:0087 5F                POP     DI
+0E02:0088 5E                POP     SI
+0E02:0089 5A                POP     DX
+0E02:008A 59                POP     CX
+0E02:008B 5B                POP     BX
+0E02:008C C3                RET
+-g
+5050
+
+Program terminated normally (0000)
+-q

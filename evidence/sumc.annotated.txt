@@ -1,0 +1,90 @@
+; 实际 C 目标文件的 WDIS 反汇编及中文注释
+; 编译参数：wcc -0 -ms -bt=dos -od -d1。偏移相对于该目标文件的 _TEXT。
+; E8 00 00 等外部符号引用尚待链接器重定位，并非最终 EXE 的绝对调用地址。
+; SS:[BP-x] 为局部变量；16 位 small 模型。原始文件与最终 EXE 另附。
+
+Module: src/03_sum/sum.c
+GROUP: 'DGROUP' CONST,CONST2,_DATA
+
+Segment: _TEXT BYTE USE16 0000007D bytes
+0000				sum_to_:
+0000  50				push		ax
+0001  B8 16 00				mov		ax,0x0016
+0004  E8 00 00				call		__STK
+0007  58				pop		ax
+0008  53				push		bx
+0009  51				push		cx
+000A  52				push		dx
+000B  56				push		si
+000C  57				push		di
+000D  55				push		bp
+000E  89 E5				mov		bp,sp
+0010  81 EC 08 00			sub		sp,0x0008
+0014  89 46 F8				mov		-0x8[bp],ax
+0017  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+001C  C7 46 FC 01 00			mov		word ptr -0x4[bp],0x0001
+0021  E9 00 00				jmp		L$1
+0024				L$1:
+0024  8B 46 FC				mov		ax,-0x4[bp]
+0027  3B 46 F8				cmp		ax,-0x8[bp]
+002A  77 0B				ja		L$2
+002C  8B 46 FC				mov		ax,-0x4[bp]
+002F  01 46 FE				add		-0x2[bp],ax
+0032  FF 46 FC				inc		word ptr -0x4[bp]
+0035  EB ED				jmp		L$1
+0037				L$2:
+0037  8B 46 FE				mov		ax,-0x2[bp]
+003A  89 46 FA				mov		-0x6[bp],ax
+003D  8B 46 FA				mov		ax,-0x6[bp]
+0040  89 EC				mov		sp,bp
+0042  5D				pop		bp
+0043  5F				pop		di
+0044  5E				pop		si
+0045  5A				pop		dx
+0046  59				pop		cx
+0047  5B				pop		bx
+0048  C3				ret
+
+Routine Size: 73 bytes,    Routine Base: _TEXT + 0000
+
+0049				main_:
+0049  B8 14 00				mov		ax,0x0014
+004C  E8 00 00				call		__STK
+004F  53				push		bx
+0050  51				push		cx
+0051  52				push		dx
+0052  56				push		si
+0053  57				push		di
+0054  55				push		bp
+0055  89 E5				mov		bp,sp
+0057  81 EC 02 00			sub		sp,0x0002
+005B  B8 64 00				mov		ax,0x0064
+005E  E8 00 00				call		sum_to_
+0061  50				push		ax
+0062  B8 00 00				mov		ax,offset DGROUP:L$3
+0065  50				push		ax
+0066  E8 00 00				call		printf_
+0069  83 C4 04				add		sp,0x0004
+006C  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+0071  8B 46 FE				mov		ax,-0x2[bp]
+0074  89 EC				mov		sp,bp
+0076  5D				pop		bp
+0077  5F				pop		di
+0078  5E				pop		si
+0079  5A				pop		dx
+007A  59				pop		cx
+007B  5B				pop		bx
+007C  C3				ret
+
+Routine Size: 52 bytes,    Routine Base: _TEXT + 0049
+
+No disassembly errors
+
+Segment: CONST WORD USE16 00000004 bytes
+0000				L$3:
+0000  25 75 0A 00                                     %u..
+
+Segment: CONST2 WORD USE16 00000000 bytes
+
+Segment: _DATA WORD USE16 00000000 bytes
+

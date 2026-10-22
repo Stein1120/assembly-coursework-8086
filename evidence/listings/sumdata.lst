@@ -1,0 +1,61 @@
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+DGROUP . . . . . . . . . . . . .        GROUP
+STACK  . . . . . . . . . . . . .        16 Bit   0000     Para    Stack   'STACK'
+_DATA  . . . . . . . . . . . . .        16 Bit   0024     Word    Public  'DATA'
+_TEXT  . . . . . . . . . . . . .        16 Bit   0125     Word    Public  'CODE'
+
+
+
+Procedures:
+
+                N a m e                 Type     Value    Attr
+
+PrintDec . . . . . . . . . . . .        P Near   00000036 _TEXT	Length= 00000022 Private 
+PrintHex . . . . . . . . . . . .        P Near   000000F9 _TEXT	Length= 0000002C Private 
+PrintNewline . . . . . . . . . .        P Near   00000027 _TEXT	Length= 0000000F Private 
+PrintString  . . . . . . . . . .        P Near   00000020 _TEXT	Length= 00000007 Private 
+ReadDec  . . . . . . . . . . . .        P Near   00000058 _TEXT	Length= 00000046 Private 
+ReadHex  . . . . . . . . . . . .        P Near   0000009E _TEXT	Length= 0000005B Private 
+
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .        Number   0000h
+@DataSize  . . . . . . . . . . .        Number   0000h
+@Interface . . . . . . . . . . .        Number   0000h
+@Model . . . . . . . . . . . . .        Number   0002h
+@code  . . . . . . . . . . . . .        Text     _TEXT
+@data  . . . . . . . . . . . . .        Text     DGROUP
+__8086__ . . . . . . . . . . . .        Number   0001h
+__8087__ . . . . . . . . . . . .        Number   0001h
+__FPI__  . . . . . . . . . . . .        Number   0001h
+__NT__ . . . . . . . . . . . . .        Number   0001h
+__SMALL__  . . . . . . . . . . .        Number   0001h
+__WASM__ . . . . . . . . . . . .        Number   0514h
+add_next . . . . . . . . . . . .        L Near   000B     _TEXT	
+inbuf  . . . . . . . . . . . . .        Byte     0002     _DATA	
+pd_divide  . . . . . . . . . . .        L Near   003F     _TEXT	
+pd_emit  . . . . . . . . . . . .        L Near   0049     _TEXT	
+ph_digit . . . . . . . . . . . .        L Near   0117     _TEXT	
+ph_divide  . . . . . . . . . . .        L Near   0102     _TEXT	
+ph_emit  . . . . . . . . . . . .        L Near   010C     _TEXT	
+ph_print . . . . . . . . . . . .        L Near   011A     _TEXT	
+rd_bad . . . . . . . . . . . . .        L Near   0098     _TEXT	
+rd_done  . . . . . . . . . . . .        L Near   0099     _TEXT	
+rd_next  . . . . . . . . . . . .        L Near   007A     _TEXT	
+rh_add . . . . . . . . . . . . .        L Near   00E1     _TEXT	
+rh_bad . . . . . . . . . . . . .        L Near   00F3     _TEXT	
+rh_digit . . . . . . . . . . . .        L Near   00DE     _TEXT	
+rh_done  . . . . . . . . . . . .        L Near   00F4     _TEXT	
+rh_next  . . . . . . . . . . . .        L Near   00C0     _TEXT	
+start  . . . . . . . . . . . . .        L Near   0000     _TEXT	
+total  . . . . . . . . . . . . .        Word     0000     _DATA	
+

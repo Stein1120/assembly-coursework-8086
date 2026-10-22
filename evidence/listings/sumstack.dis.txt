@@ -1,0 +1,201 @@
+Module: C:\Users\Lenovo\Documents\Codex\2026-10-22\gen\outputs\assembly-course\src\03_sum\sumstack.asm
+GROUP: 'DGROUP' _DATA,STACK
+
+Segment: _TEXT WORD USE16 00000126 bytes
+0000  B8 00 00				mov		ax,DGROUP
+0003  8E D8				mov		ds,ax
+0005  33 C0				xor		ax,ax
+0007  50				push		ax
+0008  BB 01 00				mov		bx,0x0001
+000B  B9 64 00				mov		cx,0x0064
+000E				L$1:
+000E  58				pop		ax
+000F  03 C3				add		ax,bx
+0011  50				push		ax
+0012  43				inc		bx
+0013  E2 F9				loop		L$1
+0015  58				pop		ax
+0016  E8 1E 00				call		PrintDec
+0019  E8 0C 00				call		PrintNewline
+001C  B8 00 4C				mov		ax,0x4c00
+001F  CD 21				int		0x21
+0021				PrintString:
+0021  50				push		ax
+0022  B4 09				mov		ah,0x09
+0024  CD 21				int		0x21
+0026  58				pop		ax
+0027  C3				ret
+0028				PrintNewline:
+0028  50				push		ax
+0029  52				push		dx
+002A  B4 02				mov		ah,0x02
+002C  B2 0D				mov		dl,0x0d
+002E  CD 21				int		0x21
+0030  B2 0A				mov		dl,0x0a
+0032  CD 21				int		0x21
+0034  5A				pop		dx
+0035  58				pop		ax
+0036  C3				ret
+0037				PrintDec:
+0037  50				push		ax
+0038  53				push		bx
+0039  51				push		cx
+003A  52				push		dx
+003B  33 C9				xor		cx,cx
+003D  BB 0A 00				mov		bx,0x000a
+0040				L$2:
+0040  33 D2				xor		dx,dx
+0042  F7 F3				div		bx
+0044  52				push		dx
+0045  41				inc		cx
+0046  0B C0				or		ax,ax
+0048  75 F6				jne		L$2
+004A				L$3:
+004A  5A				pop		dx
+004B  80 C2 30				add		dl,0x30
+004E  B4 02				mov		ah,0x02
+0050  CD 21				int		0x21
+0052  E2 F6				loop		L$3
+0054  5A				pop		dx
+0055  59				pop		cx
+0056  5B				pop		bx
+0057  58				pop		ax
+0058  C3				ret
+0059				ReadDec:
+0059  53				push		bx
+005A  51				push		cx
+005B  52				push		dx
+005C  56				push		si
+005D  8D 16 00 00			lea		dx,DGROUP:L$16
+0061  B4 0A				mov		ah,0x0a
+0063  CD 21				int		0x21
+0065  E8 C0 FF				call		PrintNewline
+0068  33 C9				xor		cx,cx
+006A  8A 0E 01 00			mov		cl,DGROUP:L$17
+006E  E3 29				jcxz		L$5
+0070  83 F9 03				cmp		cx,0x0003
+0073  77 24				ja		L$5
+0075  8D 36 02 00			lea		si,DGROUP:L$18
+0079  33 C0				xor		ax,ax
+007B				L$4:
+007B  8A 1C				mov		bl,[si]
+007D  80 FB 30				cmp		bl,0x30
+0080  72 17				jb		L$5
+0082  80 FB 39				cmp		bl,0x39
+0085  77 12				ja		L$5
+0087  80 EB 30				sub		bl,0x30
+008A  32 FF				xor		bh,bh
+008C  BA 0A 00				mov		dx,0x000a
+008F  F7 E2				mul		dx
+0091  03 C3				add		ax,bx
+0093  46				inc		si
+0094  E2 E5				loop		L$4
+0096  F8				clc
+0097  EB 01				jmp		L$6
+0099				L$5:
+0099  F9				stc
+009A				L$6:
+009A  5E				pop		si
+009B  5A				pop		dx
+009C  59				pop		cx
+009D  5B				pop		bx
+009E  C3				ret
+009F				ReadHex:
+009F  53				push		bx
+00A0  51				push		cx
+00A1  52				push		dx
+00A2  56				push		si
+00A3  8D 16 00 00			lea		dx,DGROUP:L$16
+00A7  B4 0A				mov		ah,0x0a
+00A9  CD 21				int		0x21
+00AB  E8 7A FF				call		PrintNewline
+00AE  33 C9				xor		cx,cx
+00B0  8A 0E 01 00			mov		cl,DGROUP:L$17
+00B4  E3 3E				jcxz		L$10
+00B6  83 F9 02				cmp		cx,0x0002
+00B9  77 39				ja		L$10
+00BB  8D 36 02 00			lea		si,DGROUP:L$18
+00BF  33 C0				xor		ax,ax
+00C1				L$7:
+00C1  8A 1C				mov		bl,[si]
+00C3  80 FB 30				cmp		bl,0x30
+00C6  72 2C				jb		L$10
+00C8  80 FB 39				cmp		bl,0x39
+00CB  76 12				jbe		L$8
+00CD  80 E3 DF				and		bl,0xdf
+00D0  80 FB 41				cmp		bl,0x41
+00D3  72 1F				jb		L$10
+00D5  80 FB 46				cmp		bl,0x46
+00D8  77 1A				ja		L$10
+00DA  80 EB 37				sub		bl,0x37
+00DD  EB 03				jmp		L$9
+00DF				L$8:
+00DF  80 EB 30				sub		bl,0x30
+00E2				L$9:
+00E2  32 FF				xor		bh,bh
+00E4  D1 E0				shl		ax,0x01
+00E6  D1 E0				shl		ax,0x01
+00E8  D1 E0				shl		ax,0x01
+00EA  D1 E0				shl		ax,0x01
+00EC  03 C3				add		ax,bx
+00EE  46				inc		si
+00EF  E2 D0				loop		L$7
+00F1  F8				clc
+00F2  EB 01				jmp		L$11
+00F4				L$10:
+00F4  F9				stc
+00F5				L$11:
+00F5  5E				pop		si
+00F6  5A				pop		dx
+00F7  59				pop		cx
+00F8  5B				pop		bx
+00F9  C3				ret
+00FA				PrintHex:
+00FA  50				push		ax
+00FB  53				push		bx
+00FC  51				push		cx
+00FD  52				push		dx
+00FE  BB 10 00				mov		bx,0x0010
+0101  33 C9				xor		cx,cx
+0103				L$12:
+0103  33 D2				xor		dx,dx
+0105  F7 F3				div		bx
+0107  52				push		dx
+0108  41				inc		cx
+0109  0B C0				or		ax,ax
+010B  75 F6				jne		L$12
+010D				L$13:
+010D  5A				pop		dx
+010E  80 FA 09				cmp		dl,0x09
+0111  76 05				jbe		L$14
+0113  80 C2 37				add		dl,0x37
+0116  EB 03				jmp		L$15
+0118				L$14:
+0118  80 C2 30				add		dl,0x30
+011B				L$15:
+011B  B4 02				mov		ah,0x02
+011D  CD 21				int		0x21
+011F  E2 EC				loop		L$13
+0121  5A				pop		dx
+0122  59				pop		cx
+0123  5B				pop		bx
+0124  58				pop		ax
+0125  C3				ret
+
+Routine Size: 294 bytes,    Routine Base: _TEXT + 0000
+
+No disassembly errors
+
+Segment: _DATA WORD USE16 00000022 bytes
+0000				L$16:
+0000  20                                               
+0001				L$17:
+0001  00                                              .
+0002				L$18:
+0002  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ................
+0012  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ................
+
+Segment: STACK PARA USE16 00000200 bytes
+
+BSS Size: 512 bytes
+
