@@ -1,0 +1,52 @@
+-u cs:0010 007f
+0E02:0010 B81600            MOV     AX,0016
+0E02:0013 E86F00            CALL    0085
+0E02:0016 53                PUSH    BX
+0E02:0017 51                PUSH    CX
+0E02:0018 52                PUSH    DX
+0E02:0019 56                PUSH    SI
+0E02:001A 57                PUSH    DI
+0E02:001B 55                PUSH    BP
+0E02:001C 89E5              MOV     BP,SP
+0E02:001E 81EC0800          SUB     SP,0008
+0E02:0022 C646FE61          MOV     BYTE PTR [BP-02],61
+0E02:0026 C746FA0000        MOV     WORD PTR [BP-06],0000
+0E02:002B E90000            JMP     002E
+0E02:002E 837EFA02          CMP     WORD PTR [BP-06],+02
+0E02:0032 7C03              JL      0037
+0E02:0034 E93800            JMP     006F
+0E02:0037 C746FC0000        MOV     WORD PTR [BP-04],0000
+0E02:003C 837EFC0D          CMP     WORD PTR [BP-04],+0D
+0E02:0040 7C03              JL      0045
+0E02:0042 E91F00            JMP     0064
+0E02:0045 8A46FE            MOV     AL,[BP-02]
+0E02:0048 FE46FE            INC     BYTE PTR [BP-02]
+0E02:004B 30E4              XOR     AH,AH
+0E02:004D E86700            CALL    00B7
+0E02:0050 837EFC0C          CMP     WORD PTR [BP-04],+0C
+0E02:0054 7503              JNZ     0059
+0E02:0056 E90600            JMP     005F
+0E02:0059 B82000            MOV     AX,0020
+0E02:005C E85800            CALL    00B7
+0E02:005F FF46FC            INC     WORD PTR [BP-04]
+0E02:0062 EBD8              JMP     003C
+0E02:0064 B80A00            MOV     AX,000A
+0E02:0067 E84D00            CALL    00B7
+0E02:006A FF46FA            INC     WORD PTR [BP-06]
+0E02:006D EBBF              JMP     002E
+0E02:006F C746F80000        MOV     WORD PTR [BP-08],0000
+0E02:0074 8B46F8            MOV     AX,[BP-08]
+0E02:0077 89EC              MOV     SP,BP
+0E02:0079 5D                POP     BP
+0E02:007A 5F                POP     DI
+0E02:007B 5E                POP     SI
+0E02:007C 5A                POP     DX
+0E02:007D 59                POP     CX
+0E02:007E 5B                POP     BX
+0E02:007F C3                RET
+-g
+a b c d e f g h i j k l m
+n o p q r s t u v w x y z
+
+Program terminated normally (0000)
+-q

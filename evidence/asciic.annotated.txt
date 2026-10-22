@@ -1,0 +1,74 @@
+; 实际 C 目标文件的 WDIS 反汇编及中文注释
+; 编译参数：wcc -0 -ms -bt=dos -od -d1。偏移相对于该目标文件的 _TEXT。
+; E8 00 00 等外部符号引用尚待链接器重定位，并非最终 EXE 的绝对调用地址。
+; SS:[BP-x] 为局部变量；16 位 small 模型。原始文件与最终 EXE 另附。
+
+Module: src/02_ascii/ascii.c
+GROUP: 'DGROUP' CONST,CONST2,_DATA
+
+Segment: _TEXT BYTE USE16 00000070 bytes
+0000				main_:
+0000  B8 16 00				mov		ax,0x0016
+0003  E8 00 00				call		__STK
+0006  53				push		bx
+0007  51				push		cx
+0008  52				push		dx
+0009  56				push		si
+000A  57				push		di
+000B  55				push		bp
+000C  89 E5				mov		bp,sp
+000E  81 EC 08 00			sub		sp,0x0008
+0012  C6 46 FE 61			mov		byte ptr -0x2[bp],0x61
+0016  C7 46 FA 00 00			mov		word ptr -0x6[bp],0x0000
+001B  E9 00 00				jmp		L$1
+001E				L$1:
+001E  83 7E FA 02			cmp		word ptr -0x6[bp],0x0002
+0022  7C 03				jl		L$2
+0024  E9 38 00				jmp		L$8
+0027				L$2:
+0027  C7 46 FC 00 00			mov		word ptr -0x4[bp],0x0000
+002C				L$3:
+002C  83 7E FC 0D			cmp		word ptr -0x4[bp],0x000d
+0030  7C 03				jl		L$4
+0032  E9 1F 00				jmp		L$7
+0035				L$4:
+0035  8A 46 FE				mov		al,-0x2[bp]
+0038  FE 46 FE				inc		byte ptr -0x2[bp]
+003B  30 E4				xor		ah,ah
+003D  E8 00 00				call		putchar_
+0040  83 7E FC 0C			cmp		word ptr -0x4[bp],0x000c
+0044  75 03				jne		L$5
+0046  E9 06 00				jmp		L$6
+0049				L$5:
+0049  B8 20 00				mov		ax,0x0020
+004C  E8 00 00				call		putchar_
+004F				L$6:
+004F  FF 46 FC				inc		word ptr -0x4[bp]
+0052  EB D8				jmp		L$3
+0054				L$7:
+0054  B8 0A 00				mov		ax,0x000a
+0057  E8 00 00				call		putchar_
+005A  FF 46 FA				inc		word ptr -0x6[bp]
+005D  EB BF				jmp		L$1
+005F				L$8:
+005F  C7 46 F8 00 00			mov		word ptr -0x8[bp],0x0000
+0064  8B 46 F8				mov		ax,-0x8[bp]
+0067  89 EC				mov		sp,bp
+0069  5D				pop		bp
+006A  5F				pop		di
+006B  5E				pop		si
+006C  5A				pop		dx
+006D  59				pop		cx
+006E  5B				pop		bx
+006F  C3				ret
+
+Routine Size: 112 bytes,    Routine Base: _TEXT + 0000
+
+No disassembly errors
+
+Segment: CONST WORD USE16 00000000 bytes
+
+Segment: CONST2 WORD USE16 00000000 bytes
+
+Segment: _DATA WORD USE16 00000000 bytes
+
