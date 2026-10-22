@@ -1,0 +1,22 @@
+[
+  {
+    "package": "01_hello.zip",
+    "files": 15,
+    "tests": 2
+  },
+  {
+    "package": "02_ascii.zip",
+    "files": 16,
+    "tests": 3
+  },
+  {
+    "package": "03_sum.zip",
+    "files": 24,
+    "tests": 113
+  },
+  {
+    "package": "04_conversion.zip",
+    "files": 11,
+    "tests": 783
+  }
+]
