@@ -1,0 +1,7 @@
+build/
+.tools/
+.local/
+*.obj
+*.err
+*.map
+__pycache__/

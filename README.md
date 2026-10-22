@@ -1,0 +1,92 @@
+# 汇编语言三次作业
+
+按课程图片完成 Hello World、ASCII 表、1..100 求和，另附进制转换课堂练习。源码使用 8086 指令、16 位 DOS EXE 和 INT 21H。
+
+## 提交内容
+
+| 作业 | 源码 | 可执行程序 | 文档与记录 |
+|---|---|---|---|
+| 1 Hello World | `src/01_hello/hello.asm`、`hellomov.asm` | `bin/hello.exe`、`hellomov.exe` | `reports/01_hello.pdf`，`debug/HELLO_E.DBG`、`HELLO_U.DBG`，`evidence/HELLO_*.TXT` |
+| 2 ASCII 表 | `src/02_ascii/ascloop.asm`、`ascjcc.asm`、`ascii.c` | `bin/ascloop.exe`、`ascjcc.exe`、`asciic.exe` | `reports/02_ascii.pdf`，`evidence/asciic.annotated.txt`、`ASCIIC_U.TXT` |
+| 3 求和 | `src/03_sum/sumreg.asm`、`sumdata.asm`、`sumstack.asm`、`suminput.asm`、`sum.c` | `bin/sumreg.exe`、`sumdata.exe`、`sumstack.exe`、`suminput.exe`、`sumc.exe` | `reports/03_sum.pdf`，`evidence/sumc.annotated.txt`、`SUMC_U.TXT` |
+| 课堂练习 | `src/extra_conversion/hexdec.asm`、`dechex.asm` | `bin/hexdec.exe`、`dechex.exe` | 本文使用说明及 `evidence/test-results.json` |
+
+`src/common/io.inc` 和 `io_data.inc` 是求和、进制转换的公共依赖，提交这些程序时必须带上。`submissions/` 提供按作业拆分的 ZIP，包含各自必需文件。未将教师提供的 PDF、截图、第三方工具包纳入 Git。
+
+## 本机运行
+
+双击仓库根目录的 **Start-DOS.cmd**，即可启动已配置的 DOSBox-X；自动挂载本项目的程序目录为 C 盘。在 DOSBox-X 中输入：
+
+```text
+hello
+ascloop
+ascjcc
+sumreg
+sumdata
+sumstack
+suminput
+hexdec
+dechex
+```
+
+`suminput` 输入 1..100，输出从 1 累加到该数的十进制结果。`hexdec` 接受 1..2 位十六进制字符，支持大小写；`dechex` 接受 0..255，输出大写十六进制，无前缀和多余前导零。输入后按回车；非法输入给出提示并以状态码 1 退出，合法输入状态码为 0。
+
+直接写内存运行 Hello World：
+
+```text
+Z:\DOS\DEBUG.EXE < HELLO_E.DBG
+Z:\DOS\DEBUG.EXE HELLO.EXE < HELLO_U.DBG
+```
+
+这两个脚本均已复制到交互目录。手动调试可输入 `Z:\DOS\DEBUG.EXE HELLO.EXE`，使用 `r`、`u cs:0 10`、`t`、`p`、`g`、`q`。遇到 `INT` 时使用 `p` 避免进入系统中断内部。
+
+EXE 是 16 位 DOS 程序，应在 DOSBox-X 内运行；64 位 Windows 不能直接双击执行这类程序。
+
+## 重建与复现
+
+本机工具位于 `.tools/`。使用 PowerShell 7：
+
+```powershell
+./scripts/build.ps1
+python ./scripts/verify.py
+python ./scripts/annotate.py
+```
+
+若克隆到新电脑，先运行 `./scripts/setup.ps1`。脚本下载固定版本、验证 SHA-256，并解压至项目目录；不改变系统 PATH。构建使用 Open Watcom WASM 的 MASM 兼容模式和 WLINK，C 使用 `wcc -0 -ms -bt=dos -od -d1`，生成 8086 small 模型 DOS 程序。运行和 DEBUG 使用 DOSBox-X 2026.10.01，自带的 `Z:\DOS\DEBUG.EXE`。
+
+课程材料列出 MASM/LINK 或 TASM/TLINK。本机使用上述开源兼容工具代替这些历史工具；没有声称已安装微软 MASM。另附 `scripts/BUILD_MASM.BAT` 和 `MASM_ONE.BAT`，可在已有 MASM 5.x/LINK 的 DOS 环境中重建汇编源码；这条历史工具链未在本机实测。C 反汇编以本仓库固定版本的实际输出为准。
+
+`scripts/toolchain-lock.json` 记录下载地址和校验值。WDIS 的 `.dis.txt` 是实际 OMF 目标文件反汇编；其中外部 CALL 地址尚未重定位。`*_U.TXT` 则是 DEBUG 对最终 EXE 的实际反汇编及运行记录。
+
+## 验证
+
+`evidence/test-results.json` 记录 901 个实际 DOS 测试，全部通过：
+
+- Hello World：2 个精确输出测试。
+- ASCII：LOOP、条件跳转、C 三个版本，逐字节匹配两行、每行 13 个字母和 CR LF。
+- 求和：4 个固定结果测试、1..100 的 100 个输入测试、9 个非法输入测试。
+- 进制转换：512 个十六进制输入测试、256 个十进制输入测试、15 个非法输入测试。
+
+所有程序测试使用 `core=normal, cputype=8086`；调试器工具在默认 CPU/core 下单独运行，5 个 DEBUG 脚本均通过。汇编程序栈为 512 字节，求和使用 16 位字，最大结果为 5050（13BAH）。
+
+## Git 同步
+
+仓库使用 `main` 分支，通过 HTTPS 和本机 Git Credential Manager 认证。已有远程配置后，日常同步：
+
+```powershell
+git status
+git add src bin reports evidence debug scripts README.md Readme.txt submissions
+git commit -m "Update assembly coursework"
+git push
+```
+
+报告没有填写未经确认的姓名、学号、专业和年级；若课程平台要求身份信息，请在提交前填写 `Readme.txt` 的个人信息栏。课程材料中的期末项目提交地址是历史参考，本次未向任何教学服务器或课程平台提交。
+
+## 工具来源
+
+- [Open Watcom 2026-10-01 固定版本](https://github.com/open-watcom/open-watcom-v2/releases/tag/2026-10-01-Build)
+- [Open Watcom 工具手册](https://open-watcom.github.io/open-watcom-v2-wikidocs/ctools.html)
+- [DOSBox-X 2026.10.01](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.10.01)
+- [DOSBox-X 使用说明](https://dosbox-x.com/wiki/Home)
+
+本提交由 AI 辅助生成、构建与验证。源代码及报告用于逐步理解、运行与核对课程要求。
