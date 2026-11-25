@@ -1,0 +1,199 @@
+Module: $PROJECT\src\07_modules\calview.asm
+
+Segment: DATASEG PARA USE16 00000000 bytes
+
+Segment: MAINCODE PARA USE16 00000131 bytes
+0000				PrintCalendar:
+0000  A1 00 00				mov		ax,DATASEG:year
+0003  E8 9C 00				call		PrintU16
+0006  E8 84 00				call		PrintSpace
+0009  A1 00 00				mov		ax,DATASEG:month
+000C  48				dec		ax
+000D  B9 0A 00				mov		cx,0x000a
+0010  F7 E1				mul		cx
+0012  05 00 00				add		ax,offset names
+0015  8B D0				mov		dx,ax
+0017  E8 6C 00				call		PrintString
+001A  E8 78 00				call		PrintNewline
+001D  8D 16 00 00			lea		dx,DATASEG:weekhead
+0021  E8 62 00				call		PrintString
+0024  33 F6				xor		si,si
+0026				L$1:
+0026  3B 36 00 00			cmp		si,DATASEG:weekday
+002A  73 0A				jae		L$2
+002C  8D 16 00 00			lea		dx,DATASEG:blankcell
+0030  E8 53 00				call		PrintString
+0033  46				inc		si
+0034  EB F0				jmp		L$1
+0036				L$2:
+0036  8B 3E 00 00			mov		di,DATASEG:weekday
+003A  BE 01 00				mov		si,0x0001
+003D				L$3:
+003D  8B C6				mov		ax,si
+003F  50				push		ax
+0040  E8 25 00				call		PrintDay
+0043  47				inc		di
+0044  83 FF 07				cmp		di,0x0007
+0047  72 07				jb		L$4
+0049  E8 49 00				call		PrintNewline
+004C  33 FF				xor		di,di
+004E  EB 09				jmp		L$5
+0050				L$4:
+0050  3B 36 00 00			cmp		si,DATASEG:ndays
+0054  74 03				je		L$5
+0056  E8 34 00				call		PrintSpace
+0059				L$5:
+0059  46				inc		si
+005A  3B 36 00 00			cmp		si,DATASEG:ndays
+005E  76 DD				jbe		L$3
+0060  0B FF				or		di,di
+0062  74 03				je		L$6
+0064  E8 2E 00				call		PrintNewline
+0067				L$6:
+0067  C3				ret
+
+Routine Size: 104 bytes,    Routine Base: MAINCODE + 0000
+
+0068				PrintDay:
+0068  55				push		bp
+0069  8B EC				mov		bp,sp
+006B  50				push		ax
+006C  8B 46 04				mov		ax,0x4[bp]
+006F  83 F8 0A				cmp		ax,0x000a
+0072  73 03				jae		L$7
+0074  E8 16 00				call		PrintSpace
+0077				L$7:
+0077  E8 28 00				call		PrintU16
+007A  58				pop		ax
+007B  5D				pop		bp
+007C  C2 02 00				ret		0x0002
+007F				PutChar:
+007F  50				push		ax
+0080  B4 02				mov		ah,0x02
+0082  CD 21				int		0x21
+0084  58				pop		ax
+0085  C3				ret
+
+Routine Size: 30 bytes,    Routine Base: MAINCODE + 0068
+
+0086				PrintString:
+0086  50				push		ax
+0087  B4 09				mov		ah,0x09
+0089  CD 21				int		0x21
+008B  58				pop		ax
+008C  C3				ret
+008D				PrintSpace:
+008D  52				push		dx
+008E  B2 20				mov		dl,0x20
+0090  E8 EC FF				call		PutChar
+0093  5A				pop		dx
+0094  C3				ret
+
+Routine Size: 15 bytes,    Routine Base: MAINCODE + 0086
+
+0095				PrintNewline:
+0095  52				push		dx
+0096  B2 0D				mov		dl,0x0d
+0098  E8 E4 FF				call		PutChar
+009B  B2 0A				mov		dl,0x0a
+009D  E8 DF FF				call		PutChar
+00A0  5A				pop		dx
+00A1  C3				ret
+00A2				PrintU16:
+00A2  50				push		ax
+00A3  53				push		bx
+00A4  51				push		cx
+00A5  52				push		dx
+00A6  33 C9				xor		cx,cx
+00A8  BB 0A 00				mov		bx,0x000a
+00AB				L$8:
+00AB  33 D2				xor		dx,dx
+00AD  F7 F3				div		bx
+00AF  52				push		dx
+00B0  41				inc		cx
+00B1  0B C0				or		ax,ax
+00B3  75 F6				jne		L$8
+00B5				L$9:
+00B5  5A				pop		dx
+00B6  80 C2 30				add		dl,0x30
+00B9  E8 C3 FF				call		PutChar
+00BC  E2 F7				loop		L$9
+00BE  5A				pop		dx
+00BF  59				pop		cx
+00C0  5B				pop		bx
+00C1  58				pop		ax
+00C2  C3				ret
+
+Routine Size: 46 bytes,    Routine Base: MAINCODE + 0095
+
+00C3				ReadNum:
+00C3  53				push		bx
+00C4  51				push		cx
+00C5  52				push		dx
+00C6  56				push		si
+00C7  57				push		di
+00C8  55				push		bp
+00C9  33 F6				xor		si,si
+00CB  33 FF				xor		di,di
+00CD  33 ED				xor		bp,bp
+00CF				L$10:
+00CF  B4 3F				mov		ah,0x3f
+00D1  33 DB				xor		bx,bx
+00D3  B9 01 00				mov		cx,0x0001
+00D6  8D 16 00 00			lea		dx,DATASEG:readbyte
+00DA  CD 21				int		0x21
+00DC  72 4B				jb		L$14
+00DE  0B C0				or		ax,ax
+00E0  74 37				je		L$13
+00E2  A0 00 00				mov		al,DATASEG:readbyte
+00E5  3C 0D				cmp		al,0x0d
+00E7  74 30				je		L$13
+00E9  3C 0A				cmp		al,0x0a
+00EB  75 06				jne		L$11
+00ED  0B FF				or		di,di
+00EF  74 DE				je		L$10
+00F1  EB 26				jmp		L$13
+00F3				L$11:
+00F3  47				inc		di
+00F4  83 FF 04				cmp		di,0x0004
+00F7  77 1B				ja		L$12
+00F9  3C 30				cmp		al,0x30
+00FB  72 17				jb		L$12
+00FD  3C 39				cmp		al,0x39
+00FF  77 13				ja		L$12
+0101  2C 30				sub		al,0x30
+0103  32 E4				xor		ah,ah
+0105  8B D8				mov		bx,ax
+0107  8B C6				mov		ax,si
+0109  B9 0A 00				mov		cx,0x000a
+010C  F7 E1				mul		cx
+010E  03 C3				add		ax,bx
+0110  8B F0				mov		si,ax
+0112  EB BB				jmp		L$10
+0114				L$12:
+0114  BD 01 00				mov		bp,0x0001
+0117  EB B6				jmp		L$10
+0119				L$13:
+0119  E8 79 FF				call		PrintNewline
+011C  0B FF				or		di,di
+011E  74 09				je		L$14
+0120  0B ED				or		bp,bp
+0122  75 05				jne		L$14
+0124  8B C6				mov		ax,si
+0126  F8				clc
+0127  EB 01				jmp		L$15
+0129				L$14:
+0129  F9				stc
+012A				L$15:
+012A  5D				pop		bp
+012B  5F				pop		di
+012C  5E				pop		si
+012D  5A				pop		dx
+012E  59				pop		cx
+012F  5B				pop		bx
+0130  C3				ret
+
+Routine Size: 110 bytes,    Routine Base: MAINCODE + 00C3
+
+No disassembly errors
+

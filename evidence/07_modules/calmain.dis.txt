@@ -1,0 +1,91 @@
+Module: $PROJECT\src\07_modules\calmain.asm
+
+Segment: DATASEG PARA USE16 000000F5 bytes
+0000				readbyte:
+0000  00                                              .
+0001				year:
+0001  00 00                                           ..
+0003				month:
+0003  00 00                                           ..
+0005				weekday:
+0005  00 00                                           ..
+0007				ndays:
+0007  00 00                                           ..
+0009				yprompt:
+0009  50 6C 65 61 73 65 20 69 6E 70 75 74 20 79 65 61 Please input yea
+0019  72 20 28 31 39 30 30 2D 32 30 39 39 29 3A 20 24 r (1900-2099): $
+0029				mprompt:
+0029  50 6C 65 61 73 65 20 69 6E 70 75 74 20 6D 6F 6E Please input mon
+0039  74 68 20 28 31 2D 31 32 29 3A 20 24             th (1-12): $
+0045				invalid:
+0045  49 6E 76 61 6C 69 64 20 69 6E 70 75 74 2E 0D 0A Invalid input...
+0055  24                                              $
+0056				weekhead:
+0056  53 75 20 4D 6F 20 54 75 20 57 65 20 54 68 20 46 Su Mo Tu We Th F
+0066  72 20 53 61 0D 0A 24                            r Sa..$
+006D				blankcell:
+006D  20 20 20 24                                        $
+0071				months:
+0071  1F 1C 1F 1E 1F 1E 1F 1F 1E 1F 1E 1F             ............
+007D				names:
+007D  4A 61 6E 75 61 72 79 24 20 20 46 65 62 72 75 61 January$  Februa
+008D  72 79 24 20 4D 61 72 63 68 24 20 20 20 20 41 70 ry$ March$    Ap
+009D  72 69 6C 24 20 20 20 20 4D 61 79 24 20 20 20 20 ril$    May$    
+00AD  20 20 4A 75 6E 65 24 20 20 20 20 20 4A 75 6C 79   June$     July
+00BD  24 20 20 20 20 20 41 75 67 75 73 74 24 20 20 20 $     August$   
+00CD  53 65 70 74 65 6D 62 65 72 24 4F 63 74 6F 62 65 September$Octobe
+00DD  72 24 20 20 4E 6F 76 65 6D 62 65 72 24 20 44 65 r$  November$ De
+00ED  63 65 6D 62 65 72 24 20                         cember$ 
+
+Segment: STACKSEG PARA USE16 00001000 bytes
+
+BSS Size: 4096 bytes
+
+Segment: MAINCODE PARA USE16 00000031 bytes
+0000				start:
+0000  B8 00 00				mov		ax,DATASEG
+0003  8E D8				mov		ds,ax
+
+Routine Size: 5 bytes,    Routine Base: MAINCODE + 0000
+
+0005				input_call:
+0005  E8 00 00				call		ReadInputs
+
+Routine Size: 3 bytes,    Routine Base: MAINCODE + 0005
+
+0008				input_after:
+0008  72 1B				jb		L$1
+000A  A1 01 00				mov		ax,year
+000D  8B 16 03 00			mov		dx,month
+
+Routine Size: 9 bytes,    Routine Base: MAINCODE + 0008
+
+0011				calc_call:
+0011  9A 00 00 00 00			call		CalcMonth
+
+Routine Size: 5 bytes,    Routine Base: MAINCODE + 0011
+
+0016				calc_after:
+0016  A3 05 00				mov		weekday,ax
+0019  89 1E 07 00			mov		ndays,bx
+
+Routine Size: 7 bytes,    Routine Base: MAINCODE + 0016
+
+001D				view_call:
+001D  E8 00 00				call		PrintCalendar
+
+Routine Size: 3 bytes,    Routine Base: MAINCODE + 001D
+
+0020				finish_cal:
+0020  B8 00 4C				mov		ax,0x4c00
+0023  CD 21				int		0x21
+0025				L$1:
+0025  8D 16 45 00			lea		dx,invalid
+0029  E8 00 00				call		PrintString
+002C  B8 01 4C				mov		ax,0x4c01
+002F  CD 21				int		0x21
+
+Routine Size: 17 bytes,    Routine Base: MAINCODE + 0020
+
+No disassembly errors
+

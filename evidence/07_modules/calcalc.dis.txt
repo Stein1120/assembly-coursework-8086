@@ -1,0 +1,123 @@
+Module: $PROJECT\src\07_modules\calcalc.asm
+
+Segment: DATASEG PARA USE16 00000000 bytes
+
+Segment: CALCCODE PARA USE16 000000B0 bytes
+0000				CalcMonth:
+0000  55				push		bp
+0001  8B EC				mov		bp,sp
+0003  83 EC 04				sub		sp,0x0004
+0006  89 46 FE				mov		-0x2[bp],ax
+0009  89 56 FC				mov		-0x4[bp],dx
+000C  51				push		cx
+000D  52				push		dx
+000E  56				push		si
+000F  57				push		di
+0010  BE 01 00				mov		si,0x0001
+0013  BB 6C 07				mov		bx,0x076c
+0016				L$1:
+0016  3B 5E FE				cmp		bx,-0x2[bp]
+0019  73 0B				jae		L$2
+001B  8B C3				mov		ax,bx
+001D  E8 5B 00				call		IsLeap
+0020  03 F0				add		si,ax
+0022  46				inc		si
+0023  43				inc		bx
+0024  EB F0				jmp		L$1
+0026				L$2:
+0026  BF 01 00				mov		di,0x0001
+0029				L$3:
+0029  3B 7E FC				cmp		di,-0x4[bp]
+002C  73 0D				jae		L$4
+002E  8B 46 FE				mov		ax,-0x2[bp]
+0031  8B D7				mov		dx,di
+0033  E8 23 00				call		MonthDays
+0036  03 F0				add		si,ax
+0038  47				inc		di
+0039  EB EE				jmp		L$3
+003B				L$4:
+003B  8B 46 FE				mov		ax,-0x2[bp]
+003E  8B 56 FC				mov		dx,-0x4[bp]
+0041  E8 15 00				call		MonthDays
+0044  8B D8				mov		bx,ax
+0046  8B C6				mov		ax,si
+0048  33 D2				xor		dx,dx
+004A  B9 07 00				mov		cx,0x0007
+004D  F7 F1				div		cx
+004F  8B C2				mov		ax,dx
+0051  5F				pop		di
+0052  5E				pop		si
+0053  5A				pop		dx
+0054  59				pop		cx
+0055  8B E5				mov		sp,bp
+0057  5D				pop		bp
+
+Routine Size: 88 bytes,    Routine Base: CALCCODE + 0000
+
+0058				calc_ret:
+0058  CB				retf
+
+Routine Size: 1 bytes,    Routine Base: CALCCODE + 0058
+
+0059				MonthDays:
+0059  53				push		bx
+005A  51				push		cx
+005B  52				push		dx
+005C  8B C8				mov		cx,ax
+005E  8B DA				mov		bx,dx
+0060  4B				dec		bx
+0061  33 C0				xor		ax,ax
+0063  8A 87 00 00			mov		al,DATASEG:months[bx]
+0067  83 FA 02				cmp		dx,0x0002
+006A  75 0B				jne		L$5
+006C  50				push		ax
+006D  8B C1				mov		ax,cx
+006F  E8 09 00				call		IsLeap
+0072  8B D8				mov		bx,ax
+0074  58				pop		ax
+0075  03 C3				add		ax,bx
+0077				L$5:
+0077  5A				pop		dx
+0078  59				pop		cx
+0079  5B				pop		bx
+007A  C3				ret
+
+Routine Size: 34 bytes,    Routine Base: CALCCODE + 0059
+
+007B				IsLeap:
+007B  53				push		bx
+007C  51				push		cx
+007D  52				push		dx
+007E  8B C8				mov		cx,ax
+0080  BB 04 00				mov		bx,0x0004
+0083  33 D2				xor		dx,dx
+0085  F7 F3				div		bx
+0087  0B D2				or		dx,dx
+0089  75 1F				jne		L$7
+008B  8B C1				mov		ax,cx
+008D  BB 64 00				mov		bx,0x0064
+0090  33 D2				xor		dx,dx
+0092  F7 F3				div		bx
+0094  0B D2				or		dx,dx
+0096  75 0D				jne		L$6
+0098  8B C1				mov		ax,cx
+009A  BB 90 01				mov		bx,0x0190
+009D  33 D2				xor		dx,dx
+009F  F7 F3				div		bx
+00A1  0B D2				or		dx,dx
+00A3  75 05				jne		L$7
+00A5				L$6:
+00A5  B8 01 00				mov		ax,0x0001
+00A8  EB 02				jmp		L$8
+00AA				L$7:
+00AA  33 C0				xor		ax,ax
+00AC				L$8:
+00AC  5A				pop		dx
+00AD  59				pop		cx
+00AE  5B				pop		bx
+00AF  C3				ret
+
+Routine Size: 53 bytes,    Routine Base: CALCCODE + 007B
+
+No disassembly errors
+

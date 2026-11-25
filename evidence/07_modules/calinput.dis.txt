@@ -1,0 +1,34 @@
+Module: $PROJECT\src\07_modules\calinput.asm
+
+Segment: DATASEG PARA USE16 00000000 bytes
+
+Segment: MAINCODE PARA USE16 00000036 bytes
+0000				ReadInputs:
+0000  8D 16 00 00			lea		dx,DATASEG:yprompt
+0004  E8 00 00				call		PrintString
+0007  E8 00 00				call		ReadNum
+000A  72 28				jb		L$1
+000C  3D 6C 07				cmp		ax,0x076c
+000F  72 23				jb		L$1
+0011  3D 33 08				cmp		ax,0x0833
+0014  77 1E				ja		L$1
+0016  A3 00 00				mov		DATASEG:year,ax
+0019  8D 16 00 00			lea		dx,DATASEG:mprompt
+001D  E8 00 00				call		PrintString
+0020  E8 00 00				call		ReadNum
+0023  72 0F				jb		L$1
+0025  83 F8 01				cmp		ax,0x0001
+0028  72 0A				jb		L$1
+002A  83 F8 0C				cmp		ax,0x000c
+002D  77 05				ja		L$1
+002F  A3 00 00				mov		DATASEG:month,ax
+0032  F8				clc
+0033  C3				ret
+0034				L$1:
+0034  F9				stc
+0035  C3				ret
+
+Routine Size: 54 bytes,    Routine Base: MAINCODE + 0000
+
+No disassembly errors
+
