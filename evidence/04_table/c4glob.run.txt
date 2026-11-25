@@ -1,0 +1,7 @@
+row col actual expected
+1 1 7 1
+2 3 7 6
+4 5 7 20
+6 6 7 36
+8 8 7 64
+Errors = 5

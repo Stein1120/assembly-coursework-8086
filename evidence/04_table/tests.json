@@ -1,0 +1,789 @@
+{
+  "summary": {
+    "total": 86,
+    "passed": 86,
+    "failed": 0,
+    "environment": "DOSBox-X 2026.10.01 normal/8086",
+    "binaries": {
+      "c4glob.exe": "5cb999322b0a82801dd7b4647869d8214433cee199a2b3e97c29ac229a8810e6",
+      "c4local.exe": "2465ed8016b22833f1df93de86c7c015cdea1903ab828e36f1bb2e1ff718258e",
+      "check9.exe": "ce65006223c89f2084a23af630dc801f245200c8a39d5fc6eba9126ffbdcf7fb"
+    }
+  },
+  "cases": [
+    {
+      "group": "04_table",
+      "program": "check9",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b8cab8a74b0ef8090ec0010070455e150ba143bcbd76cfc8f619ad80f640dfea"
+    },
+    {
+      "group": "04_table",
+      "program": "c4glob",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b8cab8a74b0ef8090ec0010070455e150ba143bcbd76cfc8f619ad80f640dfea"
+    },
+    {
+      "group": "04_table",
+      "program": "c4local",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b8cab8a74b0ef8090ec0010070455e150ba143bcbd76cfc8f619ad80f640dfea"
+    },
+    {
+      "group": "04_table",
+      "program": "ok9",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e0fc73055b3a6f742c165772ad3f1bcfa0668a7692eff999743bc7fa6813f85f"
+    },
+    {
+      "group": "04_table",
+      "program": "allbad9",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "7853a1a8bc40ff5aee859021199ef8932e706df6d414da576d24b12897da3ff6"
+    },
+    {
+      "group": "04_table",
+      "program": "M00",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "5822ea7102a459390892cc9958d0aa623d93987f9a57d38c8fb56f7da73f8b4c"
+    },
+    {
+      "group": "04_table",
+      "program": "M01",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4cf4c139989d027577d40095a75b6f4165c74805158661162c101505b2e41f36"
+    },
+    {
+      "group": "04_table",
+      "program": "M02",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "120ca7bdad72f75589c1fb11e3adfdbdb4d51a4121040eaaa296673a52879e30"
+    },
+    {
+      "group": "04_table",
+      "program": "M03",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "829925b086d84e29e9443ac04c1deb0447bb96f69ffade7c46da46fdeb253abd"
+    },
+    {
+      "group": "04_table",
+      "program": "M04",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "36a64b4a50f947f05dba329f793073a8b8daa00cd6c8693f03dc71467cd9a6ad"
+    },
+    {
+      "group": "04_table",
+      "program": "M05",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "731d4ae28c71ede1e8d8de5d0884d1573b92f1da23de335d2ee7f599d8c4fbc1"
+    },
+    {
+      "group": "04_table",
+      "program": "M06",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "317866d2049458ab2a6d46058341eb1e39b84f8fec30aa6a78abda85b1610652"
+    },
+    {
+      "group": "04_table",
+      "program": "M07",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b4ffc51142fc0f1de11a70e9ef4cbd75410ba9306bcf90bb04c6d5343b0b3d87"
+    },
+    {
+      "group": "04_table",
+      "program": "M08",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ac24fa6db736e49e7bb625fad2706ab887f17df97ded362929a3a6b479cdaba2"
+    },
+    {
+      "group": "04_table",
+      "program": "M09",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "6277d58c3ce2c0b72bde414a53f7e9ce82e4e0cd1c4b5c55cbdbd19da2dfb71b"
+    },
+    {
+      "group": "04_table",
+      "program": "M10",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "809a73af17f0971f6bd91659a3ff64bb92672156f0511fb7e0e85ab3456d7c83"
+    },
+    {
+      "group": "04_table",
+      "program": "M11",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "cdf40bb5d1db0a88ab1a8b9a7750db2e414068883c68fccd66da067d55dc907e"
+    },
+    {
+      "group": "04_table",
+      "program": "M12",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d90212779040da3559c37d86f3ef2583de5c463c55319ea35f59ba2b42def3e6"
+    },
+    {
+      "group": "04_table",
+      "program": "M13",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "cdac9a397ffeb262f63485a5e4d49c25b308b84b8ac336137ecb68ee37f879af"
+    },
+    {
+      "group": "04_table",
+      "program": "M14",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "856addf74cc03323adf02d0768e108fd9c9a4472742edea73e7047f728785aef"
+    },
+    {
+      "group": "04_table",
+      "program": "M15",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "8816902ca070545f8270e3053210c0ce39ddb1c9c8bed1cd2dabb876f57ed083"
+    },
+    {
+      "group": "04_table",
+      "program": "M16",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "dc61eb508b40ec2d444d81ab65a64c36f14e382f93da510f8d6a19d7f42f7574"
+    },
+    {
+      "group": "04_table",
+      "program": "M17",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "69c30b4d29c31fbb8ada02c793276ff32f56f405aadda7729ef6bc6c894b0ab0"
+    },
+    {
+      "group": "04_table",
+      "program": "M18",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "59d224ca7215b2407894c9d11c4ce8a9916e95a2b238fe4ad713922515dd0bd8"
+    },
+    {
+      "group": "04_table",
+      "program": "M19",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d3fcb3fbef9b3322fe56c186bdceb2e4caaace2512cb511634a036f1436ad907"
+    },
+    {
+      "group": "04_table",
+      "program": "M20",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0e5bf0658ac9917d7f39924eef17a8b365b67764dce3dae5ede9e7a4a2ee6e75"
+    },
+    {
+      "group": "04_table",
+      "program": "M21",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0f65419f618874c58e19ee3e0b46d27ad7c1798a14d5c3634a1270795ae4dab5"
+    },
+    {
+      "group": "04_table",
+      "program": "M22",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "85eed45c553ec52279b73ad7098a29632064c9a3149a141e733425a7b66888ec"
+    },
+    {
+      "group": "04_table",
+      "program": "M23",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d08b3862d3402d49dfbc1e6e4cf00c8f3f819b4609ab9b79aef4f5b494ca3ce3"
+    },
+    {
+      "group": "04_table",
+      "program": "M24",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c742ad1d47c1a05168e675db7ea315a3a04409146964f735a67f706251b58d7c"
+    },
+    {
+      "group": "04_table",
+      "program": "M25",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4bd886b16ccc19b4aeaa24a9d446822b956e911e5287bb07e136f714349dbda8"
+    },
+    {
+      "group": "04_table",
+      "program": "M26",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "1b2f687bcc253281e99c9ddf735a131a3b1a547bcd29d5e51d689b3de01524cd"
+    },
+    {
+      "group": "04_table",
+      "program": "M27",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "5f6f69a93acfa7d648f80b9785604b7a3b6edab308e732ae712baa65da071541"
+    },
+    {
+      "group": "04_table",
+      "program": "M28",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c1f2df944bd2fc87f3360ccbb5cdf486c2e8fd962f6533e40a57f4bf3ec6d414"
+    },
+    {
+      "group": "04_table",
+      "program": "M29",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "6ebe06129331449cc914c27f7ccc1aa532cd8a8270c6133f6494f1ed9d14e2c4"
+    },
+    {
+      "group": "04_table",
+      "program": "M30",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "34cc023e317fb334cce88f1d933c2d8672914d36e034c6c1ba4027edd19bf889"
+    },
+    {
+      "group": "04_table",
+      "program": "M31",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e8a0261b4d0b5cc750cb870da1b9fd19567cbb0988369290a91c2746fc1243ec"
+    },
+    {
+      "group": "04_table",
+      "program": "M32",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "2a1dce973650e7413a63979c0221eb3cf09b7ae1841a0de8a8447522309ffe7f"
+    },
+    {
+      "group": "04_table",
+      "program": "M33",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4c847e938d372924af51cc2ace0623ef7a992d1bf38387f68b990d61b81237cf"
+    },
+    {
+      "group": "04_table",
+      "program": "M34",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "bdf8f6d233b65b043b8318c7e2df35e97747ef051bfef9f17ba0ea4c8bdab0b0"
+    },
+    {
+      "group": "04_table",
+      "program": "M35",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "11eb8847c4d94ab95a5338af440d6dbf10fba583137c9aea397e8b0e540ef915"
+    },
+    {
+      "group": "04_table",
+      "program": "M36",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "8b8799d7765bf5e7988808420f558f512a039f1cfa097d5278a0b094f6b21d66"
+    },
+    {
+      "group": "04_table",
+      "program": "M37",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "565b86b072313b89461fc64a5dbe5f702b93f0872db3273f55d31923d169a39f"
+    },
+    {
+      "group": "04_table",
+      "program": "M38",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d0bdcd00d455944421e66d5bc44e468a4ac71a523dd33c7e1e37785327c821c6"
+    },
+    {
+      "group": "04_table",
+      "program": "M39",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "3280ab58aa4b02296cfecc9b9ca6adc94a1d7afd29d8b4763afe98f8ba2949fd"
+    },
+    {
+      "group": "04_table",
+      "program": "M40",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d2c3d5bd6953824dee9d66086ac4a2ca1026ad31b4f740fb8972f05e587ddbf3"
+    },
+    {
+      "group": "04_table",
+      "program": "M41",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "2562229cfc4a028718035ea8cf661b8e43f6fb815eacb555f742a9c4d136fffd"
+    },
+    {
+      "group": "04_table",
+      "program": "M42",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "91beb0dd89999e4a9bb85c0ed5586de4f6c7210449e99b33d548e4f0389ca242"
+    },
+    {
+      "group": "04_table",
+      "program": "M43",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "62c9a0a8721dbd8e5e2a5575f529296ff4a9fb22cdcb184a4a8caf216f0066a8"
+    },
+    {
+      "group": "04_table",
+      "program": "M44",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "54bd105086d8e417842baf6738caf024cba177841c875207850a7f1216d8b439"
+    },
+    {
+      "group": "04_table",
+      "program": "M45",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4804906d297bb133564dce4e00490464d4bc5a1113fa720b02a04cf3f201a879"
+    },
+    {
+      "group": "04_table",
+      "program": "M46",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e61f5fbf4894d12957682f53bf388c35b8a90f614718d11673a4f45830b12572"
+    },
+    {
+      "group": "04_table",
+      "program": "M47",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4370adba4975373efb2433a5c0b4ae8d7446ad62dd072084a1215c3f19f23266"
+    },
+    {
+      "group": "04_table",
+      "program": "M48",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ae6c5a1ab621badb130371ba9a8cfc2229b708de503a9cf5eb47b1b844f2a20a"
+    },
+    {
+      "group": "04_table",
+      "program": "M49",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e2cf06ab460402e6bf3a3c057b9e8b363b1e4c144e8d2194a93d0bc475d4b015"
+    },
+    {
+      "group": "04_table",
+      "program": "M50",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "82c997712e853a3043ecc724707fc00772bf8a4c675ccb333d42f5b6c2a4984e"
+    },
+    {
+      "group": "04_table",
+      "program": "M51",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ca8eaaba16b9f8acaf60d866698701ac9c2fb3f15b94c8ae9c9cfb9aecbf13a6"
+    },
+    {
+      "group": "04_table",
+      "program": "M52",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "03c983d451a4003772de2415316b1e95426c64cee3ed977ade237e2292818cba"
+    },
+    {
+      "group": "04_table",
+      "program": "M53",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "08e846531592ce285bc68c91e6b51ad4b3e33e352541390803c3abc2e9d72109"
+    },
+    {
+      "group": "04_table",
+      "program": "M54",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "5849c5570790255c13d083c024b0ef9e6cedf512d6ed5bddc076184c9efd51a0"
+    },
+    {
+      "group": "04_table",
+      "program": "M55",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c3694ec054d3a34c2d26e11f6519f05a8e48c6b16cf0af9423bea734af1b8112"
+    },
+    {
+      "group": "04_table",
+      "program": "M56",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "af2ebc9fbe1803bfab9ab9faf18f6190d5decc4a22a2426f6189ee6cb8b4983e"
+    },
+    {
+      "group": "04_table",
+      "program": "M57",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "bdd7b45f9ba120bf55dc02032fd5147a98e09e667c60a970bd01d6af819bb4e5"
+    },
+    {
+      "group": "04_table",
+      "program": "M58",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "30834fb6d9deab516120ad46c2644fefaa5f356fcbb819f0551b1543f29c6772"
+    },
+    {
+      "group": "04_table",
+      "program": "M59",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "44e9dba81712f73e8920e631bada690ba7bc5c6361dbb3740c4c2435abd7a72d"
+    },
+    {
+      "group": "04_table",
+      "program": "M60",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a95121576c5718c4a903bd889153d894a4e55164959b700e57c45f4ed0b317f8"
+    },
+    {
+      "group": "04_table",
+      "program": "M61",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "2a21fa9221fc136517eaf025f202b3882f1ddbddb489b6393bda002ef3a4cc41"
+    },
+    {
+      "group": "04_table",
+      "program": "M62",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "082035eae8eaa46f4d0b6e4caa0ef0b8ce70743e0883d70d1c90e2b92b5ebd6b"
+    },
+    {
+      "group": "04_table",
+      "program": "M63",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "040cc7e6694a8b7417a99e17152db9ce90dd796e221a8d92a7d3188f7606648f"
+    },
+    {
+      "group": "04_table",
+      "program": "M64",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "18f5c518852b7535642146cae4d713555008e5b3001720b16340b8d1f51fd71e"
+    },
+    {
+      "group": "04_table",
+      "program": "M65",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "f98a131fe0df6446a458f4c0de1aa77eec7de50f5ae624849ba95ba2c3ebfbde"
+    },
+    {
+      "group": "04_table",
+      "program": "M66",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "666b38b016fce0db2e005286f51fb3f3874562fa5538b35996ba771408ed49a3"
+    },
+    {
+      "group": "04_table",
+      "program": "M67",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "f402dd9f900e2150b82cd4e6920918459614df513ec3df08dc2700372894722d"
+    },
+    {
+      "group": "04_table",
+      "program": "M68",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e48f7321c9bd8582443760ddf641a09981f537c00647d847686c4bc19e9fdd35"
+    },
+    {
+      "group": "04_table",
+      "program": "M69",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "35f6ed9d8df81fdebce8bcbae48c0e1e248435dddc2f157bd190dafffcc4779c"
+    },
+    {
+      "group": "04_table",
+      "program": "M70",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "45cfa1501d703cf7a8f7d3f36a5ef48fbcb8ce98975b130e5a0d739949336f60"
+    },
+    {
+      "group": "04_table",
+      "program": "M71",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "52bf9a4a1a8077b3f1a91ed88c4514a0248eb5c12a55c3baaaf0c1b6deebb694"
+    },
+    {
+      "group": "04_table",
+      "program": "M72",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4dfea75654e9cf49987fc4339c7fa78874481792d7e015b4758ce775320f30ed"
+    },
+    {
+      "group": "04_table",
+      "program": "M73",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "1cd3b8608220e794b2bab45b0174a683a8f775ede9728966970ca569df565c96"
+    },
+    {
+      "group": "04_table",
+      "program": "M74",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "f8f0f320759a004a6da70f0c9f991d4ca1e2df033f2c449ea0c84c12dfac3664"
+    },
+    {
+      "group": "04_table",
+      "program": "M75",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9507e8c4fffc88b15b8056672812a74d0de8d69cb340b1fef070817e3b619a33"
+    },
+    {
+      "group": "04_table",
+      "program": "M76",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "db55ac0e04acb32af3d17f515255037b77975583c544d81ce91647f48a2c028f"
+    },
+    {
+      "group": "04_table",
+      "program": "M77",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a06be1dea6f5a323a92c76786636fde961eb511d4c5fbe3931033c8dcdbc3c7d"
+    },
+    {
+      "group": "04_table",
+      "program": "M78",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "75f9791c0ff1015692447fb234611b58e1bfbf0720074abb2b720d899dd84a98"
+    },
+    {
+      "group": "04_table",
+      "program": "M79",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "be8e9338286ca818b1fc204dadbec763ab229dc94c086ec74db60a4d2d4db652"
+    },
+    {
+      "group": "04_table",
+      "program": "M80",
+      "input": null,
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "74691a5d80dfa075eb3fa48978303d934cacd54b234818d7237754688c9bea3d"
+    }
+  ]
+}

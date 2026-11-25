@@ -1,0 +1,231 @@
+Module: $PROJECT\src\04_table\check9.asm
+GROUP: 'DGROUP' _DATA,STACK
+
+Segment: _TEXT WORD USE16 0000012E bytes
+0000				start:
+0000  B8 00 00				mov		ax,DGROUP
+0003  8E D8				mov		ds,ax
+0005  8D 16 54 00			lea		dx,DGROUP:L$14
+0009  E8 77 00				call		PrintString
+000C  8D 36 00 00			lea		si,DGROUP:L$11
+0010  BB 01 00				mov		bx,0x0001
+0013  B9 09 00				mov		cx,0x0009
+0016				L$1:
+0016  51				push		cx
+0017  B9 09 00				mov		cx,0x0009
+001A  BF 01 00				mov		di,0x0001
+
+Routine Size: 29 bytes,    Routine Base: _TEXT + 0000
+
+001D				check_cell:
+001D  8B C3				mov		ax,bx
+001F  8B D7				mov		dx,di
+0021  F6 E2				mul		dl
+0023  3A 04				cmp		al,[si]
+0025  74 07				je		L$2
+
+Routine Size: 10 bytes,    Routine Base: _TEXT + 001D
+
+0027				report_call:
+0027  E8 21 00				call		ReportError
+
+Routine Size: 3 bytes,    Routine Base: _TEXT + 0027
+
+002A				report_after:
+002A  FF 06 52 00			inc		word ptr DGROUP:L$13
+002E				L$2:
+002E  46				inc		si
+002F  47				inc		di
+0030  E2 EB				loop		check_cell
+0032  43				inc		bx
+0033  59				pop		cx
+0034  E2 E0				loop		L$1
+0036  8D 16 6E 00			lea		dx,DGROUP:L$15
+003A  E8 46 00				call		PrintString
+003D  A1 52 00				mov		ax,DGROUP:L$13
+0040  E8 5C 00				call		PrintU16
+0043  E8 4C 00				call		PrintNewline
+
+Routine Size: 28 bytes,    Routine Base: _TEXT + 002A
+
+0046				finish4:
+0046  B8 00 4C				mov		ax,0x4c00
+0049  CD 21				int		0x21
+
+Routine Size: 5 bytes,    Routine Base: _TEXT + 0046
+
+004B				ReportError:
+004B  50				push		ax
+004C  53				push		bx
+004D  51				push		cx
+004E  52				push		dx
+004F  56				push		si
+0050  57				push		di
+0051  8B C8				mov		cx,ax
+0053  8B C3				mov		ax,bx
+0055  E8 47 00				call		PrintU16
+0058  E8 2F 00				call		PrintSpace
+005B  8B C7				mov		ax,di
+005D  E8 3F 00				call		PrintU16
+0060  E8 27 00				call		PrintSpace
+0063  33 C0				xor		ax,ax
+0065  8A 04				mov		al,[si]
+0067  E8 35 00				call		PrintU16
+006A  E8 1D 00				call		PrintSpace
+006D  8B C1				mov		ax,cx
+006F  E8 2D 00				call		PrintU16
+0072  E8 1D 00				call		PrintNewline
+0075  5F				pop		di
+0076  5E				pop		si
+0077  5A				pop		dx
+0078  59				pop		cx
+0079  5B				pop		bx
+007A  58				pop		ax
+
+Routine Size: 48 bytes,    Routine Base: _TEXT + 004B
+
+007B				report_ret:
+007B  C3				ret
+007C				PutChar:
+007C  50				push		ax
+007D  B4 02				mov		ah,0x02
+007F  CD 21				int		0x21
+0081  58				pop		ax
+0082  C3				ret
+0083				PrintString:
+0083  50				push		ax
+0084  B4 09				mov		ah,0x09
+0086  CD 21				int		0x21
+0088  58				pop		ax
+0089  C3				ret
+008A				PrintSpace:
+008A  52				push		dx
+008B  B2 20				mov		dl,0x20
+008D  E8 EC FF				call		PutChar
+0090  5A				pop		dx
+0091  C3				ret
+0092				PrintNewline:
+0092  52				push		dx
+0093  B2 0D				mov		dl,0x0d
+0095  E8 E4 FF				call		PutChar
+0098  B2 0A				mov		dl,0x0a
+009A  E8 DF FF				call		PutChar
+009D  5A				pop		dx
+009E  C3				ret
+009F				PrintU16:
+009F  50				push		ax
+00A0  53				push		bx
+00A1  51				push		cx
+00A2  52				push		dx
+00A3  33 C9				xor		cx,cx
+00A5  BB 0A 00				mov		bx,0x000a
+00A8				L$3:
+00A8  33 D2				xor		dx,dx
+00AA  F7 F3				div		bx
+00AC  52				push		dx
+00AD  41				inc		cx
+00AE  0B C0				or		ax,ax
+00B0  75 F6				jne		L$3
+00B2				L$4:
+00B2  5A				pop		dx
+00B3  80 C2 30				add		dl,0x30
+00B6  E8 C3 FF				call		PutChar
+00B9  E2 F7				loop		L$4
+00BB  5A				pop		dx
+00BC  59				pop		cx
+00BD  5B				pop		bx
+00BE  58				pop		ax
+00BF  C3				ret
+00C0				ReadNum:
+00C0  53				push		bx
+00C1  51				push		cx
+00C2  52				push		dx
+00C3  56				push		si
+00C4  57				push		di
+00C5  55				push		bp
+00C6  33 F6				xor		si,si
+00C8  33 FF				xor		di,di
+00CA  33 ED				xor		bp,bp
+00CC				L$5:
+00CC  B4 3F				mov		ah,0x3f
+00CE  33 DB				xor		bx,bx
+00D0  B9 01 00				mov		cx,0x0001
+00D3  8D 16 51 00			lea		dx,DGROUP:L$12
+00D7  CD 21				int		0x21
+00D9  72 4B				jb		L$9
+00DB  0B C0				or		ax,ax
+00DD  74 37				je		L$8
+00DF  A0 51 00				mov		al,DGROUP:L$12
+00E2  3C 0D				cmp		al,0x0d
+00E4  74 30				je		L$8
+00E6  3C 0A				cmp		al,0x0a
+00E8  75 06				jne		L$6
+00EA  0B FF				or		di,di
+00EC  74 DE				je		L$5
+00EE  EB 26				jmp		L$8
+00F0				L$6:
+00F0  47				inc		di
+00F1  83 FF 04				cmp		di,0x0004
+00F4  77 1B				ja		L$7
+00F6  3C 30				cmp		al,0x30
+00F8  72 17				jb		L$7
+00FA  3C 39				cmp		al,0x39
+00FC  77 13				ja		L$7
+00FE  2C 30				sub		al,0x30
+0100  32 E4				xor		ah,ah
+0102  8B D8				mov		bx,ax
+0104  8B C6				mov		ax,si
+0106  B9 0A 00				mov		cx,0x000a
+0109  F7 E1				mul		cx
+010B  03 C3				add		ax,bx
+010D  8B F0				mov		si,ax
+010F  EB BB				jmp		L$5
+0111				L$7:
+0111  BD 01 00				mov		bp,0x0001
+0114  EB B6				jmp		L$5
+0116				L$8:
+0116  E8 79 FF				call		PrintNewline
+0119  0B FF				or		di,di
+011B  74 09				je		L$9
+011D  0B ED				or		bp,bp
+011F  75 05				jne		L$9
+0121  8B C6				mov		ax,si
+0123  F8				clc
+0124  EB 01				jmp		L$10
+0126				L$9:
+0126  F9				stc
+0127				L$10:
+0127  5D				pop		bp
+0128  5F				pop		di
+0129  5E				pop		si
+012A  5A				pop		dx
+012B  59				pop		cx
+012C  5B				pop		bx
+012D  C3				ret
+
+Routine Size: 179 bytes,    Routine Base: _TEXT + 007B
+
+No disassembly errors
+
+Segment: _DATA WORD USE16 00000078 bytes
+0000				L$11:
+0000  07 02 03 04 05 06 07 08 09 02 04 07 08 0A 0C 0E ................
+0010  10 12 03 06 09 0C 0F 12 15 18 1B 04 08 0C 10 07 ................
+0020  18 1C 20 24 05 0A 0F 14 19 1E 23 28 2D 06 0C 12 .. $......#(-...
+0030  18 1E 07 2A 30 36 07 0E 15 1C 23 2A 31 38 3F 08 ...*06....#*18?.
+0040  10 18 20 28 30 38 07 48 09 12 1B 24 2D 36 3F 48 .. (08.H...$-6?H
+0050  51                                              Q
+0051				L$12:
+0051  00                                              .
+0052				L$13:
+0052  00 00                                           ..
+0054				L$14:
+0054  72 6F 77 20 63 6F 6C 20 61 63 74 75 61 6C 20 65 row col actual e
+0064  78 70 65 63 74 65 64 0D 0A 24                   xpected..$
+006E				L$15:
+006E  45 72 72 6F 72 73 20 3D 20 24                   Errors = $
+
+Segment: STACK PARA USE16 00001000 bytes
+
+BSS Size: 4096 bytes
+

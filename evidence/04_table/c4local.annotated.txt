@@ -1,0 +1,126 @@
+; 实际 WDIS 反汇编 + 中文注释。编译：wcc -0 -ms -bt=dos -od -d1。
+; 左侧偏移相对于 OMF 的 _TEXT；外部 CALL/数据符号尚需链接重定位。
+; .debug.txt 是最终 EXE 的 DEBUG 反汇编；不能将对象中的 E8 00 00 当最终地址。
+
+Module: src/04_table/check9.c
+GROUP: 'DGROUP' CONST,CONST2,_DATA
+
+Segment: _TEXT BYTE USE16 000000CA bytes
+0000				main_:
+0000  B8 72 00				mov		ax,0x0072
+0003  E8 00 00				call		__STK
+0006  53				push		bx
+0007  51				push		cx
+0008  52				push		dx
+0009  56				push		si
+000A  57				push		di
+000B  55				push		bp
+000C  89 E5				mov		bp,sp
+000E  81 EC 5A 00			sub		sp,0x005a
+0012  B9 28 00				mov		cx,0x0028
+0015  8C D0				mov		ax,ss
+0017  8E C0				mov		es,ax
+0019  8D 7E A6				lea		di,-0x5a[bp]
+001C  BE 00 00				mov		si,offset DGROUP:L$13
+001F  F3 A5				rep movsw
+0021  A4				movsb
+0022  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+0027  B8 00 00				mov		ax,offset DGROUP:L$10
+002A  E8 00 00				call		puts_
+002D  C7 46 FA 01 00			mov		word ptr -0x6[bp],0x0001
+0032  E9 00 00				jmp		L$1
+0035				L$1:
+0035  83 7E FA 09			cmp		word ptr -0x6[bp],0x0009
+0039  76 03				jbe		L$2
+003B  E9 6E 00				jmp		L$9
+003E				L$2:
+003E  C7 46 FC 01 00			mov		word ptr -0x4[bp],0x0001
+0043				L$3:
+0043  83 7E FC 09			cmp		word ptr -0x4[bp],0x0009
+0047  76 03				jbe		L$4
+0049  E9 5B 00				jmp		L$8
+004C				L$4:
+004C  8B 46 FA				mov		ax,-0x6[bp]
+004F  48				dec		ax
+0050  BE 09 00				mov		si,0x0009
+0053  F7 EE				imul		si
+0055  8B 76 FC				mov		si,-0x4[bp]
+0058  01 C6				add		si,ax
+005A  8A 42 A5				mov		al,-0x5b[bp+si]
+005D  30 E4				xor		ah,ah
+005F  89 C6				mov		si,ax
+0061  8B 46 FA				mov		ax,-0x6[bp]
+0064  F7 66 FC				mul		word ptr -0x4[bp]
+0067  39 C6				cmp		si,ax
+0069  74 03				je		L$5
+006B  E9 03 00				jmp		L$6
+006E				L$5:
+006E  E9 31 00				jmp		L$7
+0071				L$6:
+0071  8B 46 FA				mov		ax,-0x6[bp]
+0074  F7 66 FC				mul		word ptr -0x4[bp]
+0077  50				push		ax
+0078  8B 46 FA				mov		ax,-0x6[bp]
+007B  48				dec		ax
+007C  BE 09 00				mov		si,0x0009
+007F  F7 EE				imul		si
+0081  8B 76 FC				mov		si,-0x4[bp]
+0084  01 C6				add		si,ax
+0086  8A 42 A5				mov		al,-0x5b[bp+si]
+0089  30 E4				xor		ah,ah
+008B  50				push		ax
+008C  FF 76 FC				push		word ptr -0x4[bp]
+008F  FF 76 FA				push		word ptr -0x6[bp]
+0092  B8 18 00				mov		ax,offset DGROUP:L$11
+0095  50				push		ax
+0096  E8 00 00				call		printf_
+0099  83 C4 0A				add		sp,0x000a
+009C  FF 46 FE				inc		word ptr -0x2[bp]
+009F  E9 00 00				jmp		L$7
+00A2				L$7:
+00A2  FF 46 FC				inc		word ptr -0x4[bp]
+00A5  EB 9C				jmp		L$3
+00A7				L$8:
+00A7  FF 46 FA				inc		word ptr -0x6[bp]
+00AA  EB 89				jmp		L$1
+00AC				L$9:
+00AC  FF 76 FE				push		word ptr -0x2[bp]
+00AF  B8 25 00				mov		ax,offset DGROUP:L$12
+00B2  50				push		ax
+00B3  E8 00 00				call		printf_
+00B6  83 C4 04				add		sp,0x0004
+00B9  C7 46 F8 00 00			mov		word ptr -0x8[bp],0x0000
+00BE  8B 46 F8				mov		ax,-0x8[bp]
+00C1  89 EC				mov		sp,bp
+00C3  5D				pop		bp
+00C4  5F				pop		di
+00C5  5E				pop		si
+00C6  5A				pop		dx
+00C7  59				pop		cx
+00C8  5B				pop		bx
+00C9  C3				ret
+
+Routine Size: 202 bytes,    Routine Base: _TEXT + 0000
+
+No disassembly errors
+
+Segment: CONST WORD USE16 00000032 bytes
+0000				L$10:
+0000  72 6F 77 20 63 6F 6C 20 61 63 74 75 61 6C 20 65 row col actual e
+0010  78 70 65 63 74 65 64 00                         xpected.
+0018				L$11:
+0018  25 75 20 25 75 20 25 75 20 25 75 0A 00          %u %u %u %u..
+0025				L$12:
+0025  45 72 72 6F 72 73 20 3D 20 25 75 0A 00          Errors = %u..
+
+Segment: CONST2 WORD USE16 00000000 bytes
+
+Segment: _DATA WORD USE16 00000051 bytes
+0000				L$13:
+0000  07 02 03 04 05 06 07 08 09 02 04 07 08 0A 0C 0E ................
+0010  10 12 03 06 09 0C 0F 12 15 18 1B 04 08 0C 10 07 ................
+0020  18 1C 20 24 05 0A 0F 14 19 1E 23 28 2D 06 0C 12 .. $......#(-...
+0030  18 1E 07 2A 30 36 07 0E 15 1C 23 2A 31 38 3F 08 ...*06....#*18?.
+0040  10 18 20 28 30 38 07 48 09 12 1B 24 2D 36 3F 48 .. (08.H...$-6?H
+0050  51                                              Q
+

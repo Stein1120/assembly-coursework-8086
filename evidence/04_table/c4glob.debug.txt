@@ -1,0 +1,58 @@
+-u cs:0010 00a0
+0E02:0010 B82000            MOV     AX,0020
+0E02:0013 E8BB00            CALL    00D1
+0E02:0016 53                PUSH    BX
+0E02:0017 51                PUSH    CX
+0E02:0018 52                PUSH    DX
+0E02:0019 56                PUSH    SI
+0E02:001A 57                PUSH    DI
+0E02:001B 55                PUSH    BP
+0E02:001C 89E5              MOV     BP,SP
+0E02:001E 81EC0800          SUB     SP,0008
+0E02:0022 C746FE0000        MOV     WORD PTR [BP-02],0000
+0E02:0027 B82200            MOV     AX,0022
+0E02:002A E8D600            CALL    0103
+0E02:002D C746FA0100        MOV     WORD PTR [BP-06],0001
+0E02:0032 E90000            JMP     0035
+0E02:0035 837EFA09          CMP     WORD PTR [BP-06],+09
+0E02:0039 7603              JBE     003E
+0E02:003B E97000            JMP     00AE
+0E02:003E C746FC0100        MOV     WORD PTR [BP-04],0001
+0E02:0043 837EFC09          CMP     WORD PTR [BP-04],+09
+0E02:0047 7603              JBE     004C
+0E02:0049 E95D00            JMP     00A9
+0E02:004C 8B46FA            MOV     AX,[BP-06]
+0E02:004F 48                DEC     AX
+0E02:0050 BB0900            MOV     BX,0009
+0E02:0053 F7EB              IMUL    BX
+0E02:0055 8B5EFC            MOV     BX,[BP-04]
+0E02:0058 01C3              ADD     BX,AX
+0E02:005A 8A87C900          MOV     AL,[BX+00C9]
+0E02:005E 30E4              XOR     AH,AH
+0E02:0060 89C3              MOV     BX,AX
+0E02:0062 8B46FA            MOV     AX,[BP-06]
+0E02:0065 F766FC            MUL     WORD PTR [BP-04]
+0E02:0068 39C3              CMP     BX,AX
+0E02:006A 7403              JZ      006F
+0E02:006C E90300            JMP     0072
+0E02:006F E93200            JMP     00A4
+0E02:0072 8B46FA            MOV     AX,[BP-06]
+0E02:0075 F766FC            MUL     WORD PTR [BP-04]
+0E02:0078 50                PUSH    AX
+0E02:0079 8B46FA            MOV     AX,[BP-06]
+0E02:007C 48                DEC     AX
+0E02:007D BB0900            MOV     BX,0009
+0E02:0080 F7EB              IMUL    BX
+0E02:0082 8B5EFC            MOV     BX,[BP-04]
+0E02:0085 01C3              ADD     BX,AX
+0E02:0087 8A87C900          MOV     AL,[BX+00C9]
+0E02:008B 30E4              XOR     AH,AH
+0E02:008D 50                PUSH    AX
+0E02:008E FF76FC            PUSH    WORD PTR [BP-04]
+0E02:0091 FF76FA            PUSH    WORD PTR [BP-06]
+0E02:0094 B83A00            MOV     AX,003A
+0E02:0097 50                PUSH    AX
+0E02:0098 E88E00            CALL    0129
+0E02:009B 83C40A            ADD     SP,+0A
+0E02:009E FF46FE            INC     WORD PTR [BP-02]
+-q

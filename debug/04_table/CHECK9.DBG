@@ -1,0 +1,18 @@
+u cs:001d 002a
+g 0027
+r
+d ss:sp l 10
+t
+r
+d ss:sp l 10
+g cs:007b
+r
+d ss:sp l 10
+t
+r
+g 0027
+r
+p
+r
+g
+q
