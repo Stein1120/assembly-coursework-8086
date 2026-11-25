@@ -1,0 +1,388 @@
+; 实际 WDIS 反汇编 + 中文注释。编译：wcc -0 -ms -bt=dos -od -d1。
+; 左侧偏移相对于 OMF 的 _TEXT；外部 CALL/数据符号尚需链接重定位。
+; .debug.txt 是最终 EXE 的 DEBUG 反汇编；不能将对象中的 E8 00 00 当最终地址。
+
+Module: src/05_fibonacci/fib100.c
+GROUP: 'DGROUP' CONST,CONST2,_DATA
+
+Segment: _TEXT BYTE USE16 00000330 bytes
+0000				readnum_:
+0000  50				push		ax
+0001  B8 1C 00				mov		ax,0x001c
+0004  E8 00 00				call		__STK
+0007  58				pop		ax
+0008  53				push		bx
+0009  51				push		cx
+000A  52				push		dx
+000B  56				push		si
+000C  57				push		di
+000D  55				push		bp
+000E  89 E5				mov		bp,sp
+0010  81 EC 0E 00			sub		sp,0x000e
+0014  89 46 F4				mov		-0xc[bp],ax
+0017  C7 46 FA 00 00			mov		word ptr -0x6[bp],0x0000
+001C  C7 46 FC 00 00			mov		word ptr -0x4[bp],0x0000
+0021  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+0026  E9 00 00				jmp		L$1
+0029				L$1:
+0029  83 3E 02 00 00			cmp		word ptr ___iob+0x2,0x0000
+002E  7F 03				jg		L$2
+0030  E9 13 00				jmp		L$3
+0033				L$2:
+0033  8B 1E 00 00			mov		bx,___iob
+0037  8A 07				mov		al,[bx]
+0039  30 E4				xor		ah,ah
+003B  2D 0D 00				sub		ax,0x000d
+003E  3D 0D 00				cmp		ax,0x000d
+0041  76 03				jbe		L$3
+0043  E9 0C 00				jmp		L$4
+0046				L$3:
+0046  B8 00 00				mov		ax,offset ___iob
+0049  E8 00 00				call		fgetc_
+004C  89 46 F2				mov		-0xe[bp],ax
+004F  E9 13 00				jmp		L$5
+0052				L$4:
+0052  FF 0E 02 00			dec		word ptr ___iob+0x2
+0056  8B 1E 00 00			mov		bx,___iob
+005A  FF 06 00 00			inc		word ptr ___iob
+005E  8A 07				mov		al,[bx]
+0060  30 E4				xor		ah,ah
+0062  89 46 F2				mov		-0xe[bp],ax
+0065				L$5:
+0065  8B 46 F2				mov		ax,-0xe[bp]
+0068  89 46 F8				mov		-0x8[bp],ax
+006B  83 7E F8 0A			cmp		word ptr -0x8[bp],0x000a
+006F  74 03				je		L$6
+0071  E9 02 00				jmp		L$7
+0074				L$6:
+0074  EB 06				jmp		L$8
+0076				L$7:
+0076  83 7E F8 FF			cmp		word ptr -0x8[bp],0xffff
+007A  75 03				jne		L$9
+007C				L$8:
+007C  E9 38 00				jmp		L$15
+007F				L$9:
+007F  FF 46 FA				inc		word ptr -0x6[bp]
+0082  83 7E FA 04			cmp		word ptr -0x6[bp],0x0004
+0086  7F 09				jg		L$10
+0088  83 7E F8 30			cmp		word ptr -0x8[bp],0x0030
+008C  7C 03				jl		L$10
+008E  E9 02 00				jmp		L$11
+0091				L$10:
+0091  EB 06				jmp		L$12
+0093				L$11:
+0093  83 7E F8 39			cmp		word ptr -0x8[bp],0x0039
+0097  7E 08				jle		L$13
+0099				L$12:
+0099  C7 46 FC 01 00			mov		word ptr -0x4[bp],0x0001
+009E  E9 13 00				jmp		L$14
+00A1				L$13:
+00A1  8B 46 FE				mov		ax,-0x2[bp]
+00A4  BA 0A 00				mov		dx,0x000a
+00A7  F7 E2				mul		dx
+00A9  8B 56 F8				mov		dx,-0x8[bp]
+00AC  83 EA 30				sub		dx,0x0030
+00AF  01 D0				add		ax,dx
+00B1  89 46 FE				mov		-0x2[bp],ax
+00B4				L$14:
+00B4  E9 72 FF				jmp		L$1
+00B7				L$15:
+00B7  83 7E FA 00			cmp		word ptr -0x6[bp],0x0000
+00BB  74 06				je		L$16
+00BD  83 7E FC 00			cmp		word ptr -0x4[bp],0x0000
+00C1  74 08				je		L$17
+00C3				L$16:
+00C3  C7 46 F6 00 00			mov		word ptr -0xa[bp],0x0000
+00C8  E9 0D 00				jmp		L$18
+00CB				L$17:
+00CB  8B 46 FE				mov		ax,-0x2[bp]
+00CE  8B 5E F4				mov		bx,-0xc[bp]
+00D1  89 07				mov		[bx],ax
+00D3  C7 46 F6 01 00			mov		word ptr -0xa[bp],0x0001
+00D8				L$18:
+00D8  8B 46 F6				mov		ax,-0xa[bp]
+00DB  89 EC				mov		sp,bp
+00DD  5D				pop		bp
+00DE  5F				pop		di
+00DF  5E				pop		si
+00E0  5A				pop		dx
+00E1  59				pop		cx
+00E2  5B				pop		bx
+00E3  C3				ret
+
+Routine Size: 228 bytes,    Routine Base: _TEXT + 0000
+
+00E4				fib_pair_:
+00E4  50				push		ax
+00E5  B8 1A 00				mov		ax,0x001a
+00E8  E8 00 00				call		__STK
+00EB  58				pop		ax
+00EC  51				push		cx
+00ED  56				push		si
+00EE  57				push		di
+00EF  55				push		bp
+00F0  89 E5				mov		bp,sp
+00F2  81 EC 10 00			sub		sp,0x0010
+00F6  89 46 F0				mov		-0x10[bp],ax
+00F9  89 56 F2				mov		-0xe[bp],dx
+00FC  89 5E F4				mov		-0xc[bp],bx
+00FF  C7 46 FA 00 00			mov		word ptr -0x6[bp],0x0000
+0104  83 7E F0 00			cmp		word ptr -0x10[bp],0x0000
+0108  75 03				jne		L$19
+010A  E9 03 00				jmp		L$20
+010D				L$19:
+010D  E9 2F 00				jmp		L$24
+0110				L$20:
+0110  C7 46 F8 00 00			mov		word ptr -0x8[bp],0x0000
+0115				L$21:
+0115  83 7E F8 15			cmp		word ptr -0x8[bp],0x0015
+0119  72 03				jb		L$22
+011B  E9 18 00				jmp		L$23
+011E				L$22:
+011E  8B 5E F4				mov		bx,-0xc[bp]
+0121  03 5E F8				add		bx,-0x8[bp]
+0124  C6 07 00				mov		byte ptr [bx],0x00
+0127  8A 07				mov		al,[bx]
+0129  8B 5E F2				mov		bx,-0xe[bp]
+012C  03 5E F8				add		bx,-0x8[bp]
+012F  88 07				mov		[bx],al
+0131  FF 46 F8				inc		word ptr -0x8[bp]
+0134  EB DF				jmp		L$21
+0136				L$23:
+0136  8B 5E F4				mov		bx,-0xc[bp]
+0139  C6 07 01				mov		byte ptr [bx],0x01
+013C  E9 73 00				jmp		L$28
+013F				L$24:
+013F  8B 5E F4				mov		bx,-0xc[bp]
+0142  8B 56 F2				mov		dx,-0xe[bp]
+0145  8B 46 F0				mov		ax,-0x10[bp]
+0148  48				dec		ax
+0149  E8 00 00				call		fib_pair_
+014C  C7 46 F8 00 00			mov		word ptr -0x8[bp],0x0000
+0151				L$25:
+0151  83 7E F8 15			cmp		word ptr -0x8[bp],0x0015
+0155  73 03				jae		L$26
+0157  E9 03 00				jmp		L$27
+015A				L$26:
+015A  E9 55 00				jmp		L$28
+015D				L$27:
+015D  8B 5E F2				mov		bx,-0xe[bp]
+0160  03 5E F8				add		bx,-0x8[bp]
+0163  8A 17				mov		dl,[bx]
+0165  30 F6				xor		dh,dh
+0167  89 56 FC				mov		-0x4[bp],dx
+016A  8B 5E F4				mov		bx,-0xc[bp]
+016D  03 5E F8				add		bx,-0x8[bp]
+0170  8A 17				mov		dl,[bx]
+0172  30 F6				xor		dh,dh
+0174  03 56 FC				add		dx,-0x4[bp]
+0177  8B 5E FA				mov		bx,-0x6[bp]
+017A  01 D3				add		bx,dx
+017C  89 5E FE				mov		-0x2[bp],bx
+017F  B9 0A 00				mov		cx,0x000a
+0182  8B 5E FE				mov		bx,-0x2[bp]
+0185  31 D2				xor		dx,dx
+0187  89 D8				mov		ax,bx
+0189  F7 F1				div		cx
+018B  8B 5E F2				mov		bx,-0xe[bp]
+018E  03 5E F8				add		bx,-0x8[bp]
+0191  88 17				mov		[bx],dl
+0193  B9 0A 00				mov		cx,0x000a
+0196  8B 5E FE				mov		bx,-0x2[bp]
+0199  31 D2				xor		dx,dx
+019B  89 D8				mov		ax,bx
+019D  F7 F1				div		cx
+019F  89 46 FA				mov		-0x6[bp],ax
+01A2  8B 5E F4				mov		bx,-0xc[bp]
+01A5  03 5E F8				add		bx,-0x8[bp]
+01A8  8A 46 FC				mov		al,-0x4[bp]
+01AB  88 07				mov		[bx],al
+01AD  FF 46 F8				inc		word ptr -0x8[bp]
+01B0  EB 9F				jmp		L$25
+01B2				L$28:
+01B2  89 EC				mov		sp,bp
+01B4  5D				pop		bp
+01B5  5F				pop		di
+01B6  5E				pop		si
+01B7  59				pop		cx
+01B8  C3				ret
+
+Routine Size: 213 bytes,    Routine Base: _TEXT + 00E4
+
+01B9				main_:
+01B9  B8 4C 00				mov		ax,0x004c
+01BC  E8 00 00				call		__STK
+01BF  53				push		bx
+01C0  51				push		cx
+01C1  52				push		dx
+01C2  56				push		si
+01C3  57				push		di
+01C4  55				push		bp
+01C5  89 E5				mov		bp,sp
+01C7  81 EC 3A 00			sub		sp,0x003a
+01CB  B8 00 00				mov		ax,offset DGROUP:L$53
+01CE  50				push		ax
+01CF  E8 00 00				call		printf_
+01D2  83 C4 02				add		sp,0x0002
+01D5  8D 46 FE				lea		ax,-0x2[bp]
+01D8  E8 00 00				call		readnum_
+01DB  85 C0				test		ax,ax
+01DD  75 03				jne		L$29
+01DF  E9 06 00				jmp		L$30
+01E2				L$29:
+01E2  83 7E FE 01			cmp		word ptr -0x2[bp],0x0001
+01E6  73 02				jae		L$31
+01E8				L$30:
+01E8  EB 06				jmp		L$32
+01EA				L$31:
+01EA  83 7E FE 64			cmp		word ptr -0x2[bp],0x0064
+01EE  76 0E				jbe		L$33
+01F0				L$32:
+01F0  B8 13 00				mov		ax,offset DGROUP:L$54
+01F3  E8 00 00				call		puts_
+01F6  C7 46 FC 01 00			mov		word ptr -0x4[bp],0x0001
+01FB  E9 26 01				jmp		L$52
+01FE				L$33:
+01FE  8D 5E E4				lea		bx,-0x1c[bp]
+0201  8D 56 CE				lea		dx,-0x32[bp]
+0204  8B 46 FE				mov		ax,-0x2[bp]
+0207  E8 00 00				call		fib_pair_
+020A  FF 76 FE				push		word ptr -0x2[bp]
+020D  B8 22 00				mov		ax,offset DGROUP:L$55
+0210  50				push		ax
+0211  E8 00 00				call		printf_
+0214  83 C4 04				add		sp,0x0004
+0217  C7 46 FA 14 00			mov		word ptr -0x6[bp],0x0014
+021C  E9 00 00				jmp		L$34
+021F				L$34:
+021F  83 7E FA 00			cmp		word ptr -0x6[bp],0x0000
+0223  7E 09				jle		L$35
+0225  8B 76 FA				mov		si,-0x6[bp]
+0228  80 7A CE 00			cmp		byte ptr -0x32[bp+si],0x00
+022C  74 03				je		L$36
+022E				L$35:
+022E  E9 05 00				jmp		L$37
+0231				L$36:
+0231  FF 4E FA				dec		word ptr -0x6[bp]
+0234  EB E9				jmp		L$34
+0236				L$37:
+0236  83 7E FA 00			cmp		word ptr -0x6[bp],0x0000
+023A  7D 03				jge		L$38
+023C  E9 7A 00				jmp		L$45
+023F				L$38:
+023F  F6 06 15 00 04			test		byte ptr ___iob+0x15,0x04
+0244  75 0F				jne		L$39
+0246  A1 18 00				mov		ax,___iob+0x18
+0249  2B 06 10 00			sub		ax,___iob+0x10
+024D  3D 01 00				cmp		ax,0x0001
+0250  76 03				jbe		L$39
+0252  E9 17 00				jmp		L$40
+0255				L$39:
+0255  BA 0E 00				mov		dx,offset ___iob+0xe
+0258  8B 76 FA				mov		si,-0x6[bp]
+025B  8A 42 CE				mov		al,-0x32[bp+si]
+025E  30 E4				xor		ah,ah
+0260  05 30 00				add		ax,0x0030
+0263  E8 00 00				call		fputc_
+0266  89 46 CA				mov		-0x36[bp],ax
+0269  E9 47 00				jmp		L$44
+026C				L$40:
+026C  8B 76 FA				mov		si,-0x6[bp]
+026F  8A 42 CE				mov		al,-0x32[bp+si]
+0272  04 30				add		al,0x30
+0274  8B 1E 0E 00			mov		bx,___iob+0xe
+0278  88 07				mov		[bx],al
+027A  8A 07				mov		al,[bx]
+027C  3C 0A				cmp		al,0x0a
+027E  74 03				je		L$41
+0280  E9 0F 00				jmp		L$42
+0283				L$41:
+0283  BA 0E 00				mov		dx,offset ___iob+0xe
+0286  B8 0A 00				mov		ax,0x000a
+0289  E8 00 00				call		fputc_
+028C  89 46 CC				mov		-0x34[bp],ax
+028F  E9 18 00				jmp		L$43
+0292				L$42:
+0292  80 0E 15 00 10			or		byte ptr ___iob+0x15,0x10
+0297  FF 06 10 00			inc		word ptr ___iob+0x10
+029B  8B 1E 0E 00			mov		bx,___iob+0xe
+029F  FF 06 0E 00			inc		word ptr ___iob+0xe
+02A3  8A 07				mov		al,[bx]
+02A5  30 E4				xor		ah,ah
+02A7  89 46 CC				mov		-0x34[bp],ax
+02AA				L$43:
+02AA  8B 46 CC				mov		ax,-0x34[bp]
+02AD  89 46 CA				mov		-0x36[bp],ax
+02B0  E9 00 00				jmp		L$44
+02B3				L$44:
+02B3  FF 4E FA				dec		word ptr -0x6[bp]
+02B6  E9 7D FF				jmp		L$37
+02B9				L$45:
+02B9  F6 06 15 00 04			test		byte ptr ___iob+0x15,0x04
+02BE  75 0F				jne		L$46
+02C0  A1 18 00				mov		ax,___iob+0x18
+02C3  2B 06 10 00			sub		ax,___iob+0x10
+02C7  3D 01 00				cmp		ax,0x0001
+02CA  76 03				jbe		L$46
+02CC  E9 0F 00				jmp		L$47
+02CF				L$46:
+02CF  BA 0E 00				mov		dx,offset ___iob+0xe
+02D2  B8 0A 00				mov		ax,0x000a
+02D5  E8 00 00				call		fputc_
+02D8  89 46 C8				mov		-0x38[bp],ax
+02DB  E9 41 00				jmp		L$51
+02DE				L$47:
+02DE  8B 1E 0E 00			mov		bx,___iob+0xe
+02E2  C6 07 0A				mov		byte ptr [bx],0x0a
+02E5  8A 1F				mov		bl,[bx]
+02E7  80 FB 0A				cmp		bl,0x0a
+02EA  74 03				je		L$48
+02EC  E9 0F 00				jmp		L$49
+02EF				L$48:
+02EF  BA 0E 00				mov		dx,offset ___iob+0xe
+02F2  B8 0A 00				mov		ax,0x000a
+02F5  E8 00 00				call		fputc_
+02F8  89 46 C6				mov		-0x3a[bp],ax
+02FB  E9 18 00				jmp		L$50
+02FE				L$49:
+02FE  80 0E 15 00 10			or		byte ptr ___iob+0x15,0x10
+0303  FF 06 10 00			inc		word ptr ___iob+0x10
+0307  8B 1E 0E 00			mov		bx,___iob+0xe
+030B  FF 06 0E 00			inc		word ptr ___iob+0xe
+030F  8A 07				mov		al,[bx]
+0311  30 E4				xor		ah,ah
+0313  89 46 C6				mov		-0x3a[bp],ax
+0316				L$50:
+0316  8B 46 C6				mov		ax,-0x3a[bp]
+0319  89 46 C8				mov		-0x38[bp],ax
+031C  E9 00 00				jmp		L$51
+031F				L$51:
+031F  C7 46 FC 00 00			mov		word ptr -0x4[bp],0x0000
+0324				L$52:
+0324  8B 46 FC				mov		ax,-0x4[bp]
+0327  89 EC				mov		sp,bp
+0329  5D				pop		bp
+032A  5F				pop		di
+032B  5E				pop		si
+032C  5A				pop		dx
+032D  59				pop		cx
+032E  5B				pop		bx
+032F  C3				ret
+
+Routine Size: 375 bytes,    Routine Base: _TEXT + 01B9
+
+No disassembly errors
+
+Segment: CONST WORD USE16 0000002B bytes
+0000				L$53:
+0000  49 6E 70 75 74 20 6E 20 28 31 2E 2E 31 30 30 29 Input n (1..100)
+0010  3A 20 00                                        : .
+0013				L$54:
+0013  49 6E 76 61 6C 69 64 20 69 6E 70 75 74 2E 00    Invalid input..
+0022				L$55:
+0022  46 28 25 75 29 20 3D 20 00                      F(%u) = .
+
+Segment: CONST2 WORD USE16 00000000 bytes
+
+Segment: _DATA WORD USE16 00000000 bytes
+

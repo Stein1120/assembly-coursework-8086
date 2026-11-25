@@ -1,0 +1,60 @@
+Open Watcom Linker Version 2.0 beta Oct  1 2026 06:41:58 (64-bit)
+Copyright (c) 2002-2026 The Open Watcom Contributors. All Rights Reserved.
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       26/11/25 13:36:45
+Executable Image: bin/fib100.exe
+creating a DOS executable
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+DGROUP                          0017:0004            0000105c
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+=======                =====          =====          =======         ====
+
+_TEXT                  CODE           AUTO           0000:0000       00000173
+_DATA                  DATA           DGROUP         0017:0004       00000059
+STACK                  STACK          DGROUP         001d:0000       00001000
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+=======        ======
+
+Module: build/lab47/fib100.obj(build/lab47/fib100.obj)
+0017:005b*     number
+0000:0000*     start
+0000:001e*     fib_call
+0000:0021*     fib_done
+0000:0068*     Fib
+0000:008f*     fib_recurse
+0000:0092*     fib_after
+0000:00c0*     fib_ret
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  1000 (4096.)
+Memory size:  11d0 (4560.)
+Entry point address: 0000:0000
+Link time: 00:00.02

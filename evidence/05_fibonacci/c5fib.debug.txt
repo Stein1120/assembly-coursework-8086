@@ -1,0 +1,56 @@
+-u cs:01c9 0259
+0E02:01C9 B84C00            MOV     AX,004C
+0E02:01CC E87601            CALL    0345
+0E02:01CF 53                PUSH    BX
+0E02:01D0 51                PUSH    CX
+0E02:01D1 52                PUSH    DX
+0E02:01D2 56                PUSH    SI
+0E02:01D3 57                PUSH    DI
+0E02:01D4 55                PUSH    BP
+0E02:01D5 89E5              MOV     BP,SP
+0E02:01D7 81EC3A00          SUB     SP,003A
+0E02:01DB B82200            MOV     AX,0022
+0E02:01DE 50                PUSH    AX
+0E02:01DF E8C902            CALL    04AB
+0E02:01E2 83C402            ADD     SP,+02
+0E02:01E5 8D46FE            LEA     AX,[BP-02]
+0E02:01E8 E825FE            CALL    0010
+0E02:01EB 85C0              TEST    AX,AX
+0E02:01ED 7503              JNZ     01F2
+0E02:01EF E90600            JMP     01F8
+0E02:01F2 837EFE01          CMP     WORD PTR [BP-02],+01
+0E02:01F6 7302              JAE     01FA
+0E02:01F8 EB06              JMP     0200
+0E02:01FA 837EFE64          CMP     WORD PTR [BP-02],+64
+0E02:01FE 760E              JBE     020E
+0E02:0200 B83500            MOV     AX,0035
+0E02:0203 E8BA02            CALL    04C0
+0E02:0206 C746FC0100        MOV     WORD PTR [BP-04],0001
+0E02:020B E92601            JMP     0334
+0E02:020E 8D5EE4            LEA     BX,[BP-1C]
+0E02:0211 8D56CE            LEA     DX,[BP-32]
+0E02:0214 8B46FE            MOV     AX,[BP-02]
+0E02:0217 E8DAFE            CALL    00F4
+0E02:021A FF76FE            PUSH    WORD PTR [BP-02]
+0E02:021D B84400            MOV     AX,0044
+0E02:0220 50                PUSH    AX
+0E02:0221 E88702            CALL    04AB
+0E02:0224 83C404            ADD     SP,+04
+0E02:0227 C746FA1400        MOV     WORD PTR [BP-06],0014
+0E02:022C E90000            JMP     022F
+0E02:022F 837EFA00          CMP     WORD PTR [BP-06],+00
+0E02:0233 7E09              JLE     023E
+0E02:0235 8B76FA            MOV     SI,[BP-06]
+0E02:0238 807ACE00          CMP     BYTE PTR [BP+SI-32],00
+0E02:023C 7403              JZ      0241
+0E02:023E E90500            JMP     0246
+0E02:0241 FF4EFA            DEC     WORD PTR [BP-06]
+0E02:0244 EBE9              JMP     022F
+0E02:0246 837EFA00          CMP     WORD PTR [BP-06],+00
+0E02:024A 7D03              JGE     024F
+0E02:024C E97A00            JMP     02C9
+0E02:024F F606DB0004        TEST    BYTE PTR [00DB],04
+0E02:0254 750F              JNZ     0265
+0E02:0256 A1DE00            MOV     AX,[00DE]
+0E02:0259 2B06D600          SUB     AX,[00D6]
+-q

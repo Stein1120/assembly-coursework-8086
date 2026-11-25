@@ -1,0 +1,28 @@
+u cs:0068 00c0
+t
+t
+e ds:005b 03 00
+r ax
+0003
+r ip
+001e
+r
+d ss:sp l 10
+t
+r
+d ss:sp l 10
+g cs:008f
+r
+d ss:sp l 10
+t
+r
+d ss:sp l 10
+g cs:00c0
+r
+d ss:sp l 10
+t
+r
+g 0021
+r
+g
+q

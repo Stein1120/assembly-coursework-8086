@@ -1,0 +1,1994 @@
+{
+  "summary": {
+    "total": 220,
+    "passed": 220,
+    "failed": 0,
+    "environment": "DOSBox-X 2026.10.01 normal/8086",
+    "binaries": {
+      "c5fib.exe": "90ad6b88433008c5e323f418922b2ba8d035498f049a7534d3d7664a78802f42",
+      "fib100.exe": "a13896ff9db358afb3c84554eebba7ffaaaa083640c05be690d47d6d2b385c8e"
+    }
+  },
+  "cases": [
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "1\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "211c8c8d3b0810b41d87bcf36aef340de71a760ab0d1bfc00aedf3e98f13bb44"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "1\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "2749cd0e9a22fc42ffb2467617c872f66eb9fb8422928b68134abc629329835c"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "2\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9729b008fc3e70983fa28fec530ce46ce3322cabe120c962a315202cabab558d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "2\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4a6251e39631f81c16d0988c87060927877e1c310478fb29b071a8f35e6722aa"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "3\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "12fe0375c0ecc4b0b3ac1d48ef807c81c2ba456b09b0b85327266783dac1c157"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "3\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "3efe01fe155c20d4a627a29225c6d9ab5b62213cedb4a491dcf978fc97907e00"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "4\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c601073a3632a2d51773932dbd0260630254626c116880c370e8d3829ba42228"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "4\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "62f950e3e997ec3986c66b189580e1f287ba8c386c2933e21031674d36873017"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "5\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "adbcb034bc5405b312b33bf3a787248406432d637115438e0507af6d7bf06b0a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "5\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "80f4b97181e95d4372571a40c272da7e78754c5131ccf9560ef88bff586dab5d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "6\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4d45b820e293a781c5ca896611510ac4efa453284703e877c52bf24d139e6dc8"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "6\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9595578f5ae0231a845766d4c1486683425738ddd027eaca17d9e554180ff7c6"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "7\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9201b97ca0ed5377a60903e9c717e9d0cf1eaead63f7fb8406603024b65d3365"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "7\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "868580d00638a067d0ee88826fe1cd736030a7c1b6214e9ee73584f99d88dde7"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "8\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a247464443622408f944a285299699770f989ed3499a80b3e1f959112f004785"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "8\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "235d514016de3816b7bc25d04e0148845f2f80ba9438f4dbc8db321ddabb8014"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "9\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c9914224c025edaf6c96ccad6f1e9bf41866648cb2941fc6d1eead705cc10a82"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "9\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "2afd9b9927afbf18a11ee13b10aca41dd17d48c0c96e30634488d960445b205c"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "10\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "7b00b4ecc7226b124bf1ad0abdbffe04e3cf9d02299d05fc9d8f4f4ac4cead81"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "10\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9b48b8c806dc4840d2807779c6852353e0cdf5a420ab18a9d1c153cceca9eaca"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "11\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0345668a51602be03995679c27939195d4e3b5f999db3ed584934d5ce9c54069"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "11\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "62bcd0dbcaf7d854ada5b5b324831f9947aac15e4e82e24f019840bc77d61129"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "12\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "79fe98019e2a021fd6dcf419c0c36be989c59a06010198198a2c31743c3ab684"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "12\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "6dfea1a0010da9302d9c6150a99503f8e159f35413bbb2170e2ab75f1d7bc3f0"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "13\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "159ccb707e42ac690d991443c98078c142e4233f7252b144088e4f5e49ca5660"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "13\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "71a6618b15297cc0aeb0ea53c48d21ab5a36d2b3dcf2b86329fa5fa017641434"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "14\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0af61ed7641abffae29ed12082de71f0fbe3be2892be744728199c2ae7134ff8"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "14\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "31b552ebe53496032e46ba954cd8433066c4bfc50a26fed2a2d2f53664f21de9"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "15\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ab140228a8963877d8409d315b8b0359d4cc90c498717cb855bdf657c31eab4b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "15\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "2cc2d923d6cb2be73343cec63465ab0d9e12dbefd4b0758ed8ca66ab2a088972"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "16\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "8829b5b8ab1a6cf1b081a7fe39601b035daeb7f9d9039c878a320baf87e705ab"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "16\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "843cddb6e87dde2526d985421fd4ec4aa24b3d776367b95ac1fd93337a26626f"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "17\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "986e8f1794f990361f0e526eff83fd25ccb23ac119b429875dbaf8a4091256cc"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "17\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "6a32e0fd94390f99428c915f677ab18081dfb6216269b25b8344b066b9059d21"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "18\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0a3fd82182d9d1fd0ff69762686717de81111bf832713a5de35b9cbe470f7b7b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "18\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "5ed0c32dd834d61a65b9f4629fb47b4bd4a3bbbe67f705b0e2b079c711ac7a7b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "19\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "91b719acc64f3be2f0c3dc99b1d589549833d3c8e5f6efe6e7c74a7662feeb4d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "19\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "1185d24d90300128d2555876f12a92cee630f13303624b462bff99ad7f4e6479"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "20\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "2b938769c3d1b2d68e50cd484fb52e73ce7c166fd0e1be7c8279c239bce835eb"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "20\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "30d24c13a4b487001ddf7fb5b4db3600ce4818e311f121f5efdd162299abfa23"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "21\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "557974fdacd956634f9da3ee72976c3ed7de4a09384f6fc679390ca48e1e4163"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "21\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "598dbdf569998b999be03b345c7e7c956266d75604e5079fdb5ce3e5bbb86190"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "22\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b21c3f659ab34a06e741f28ce1d383644949c2d13464a1ed5a250da621e01834"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "22\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "cd1e17abfe4f072f7eadae927e41a95f068f49cd4f19030240fd3ff14125c318"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "23\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b7416a83df24c4078e153e0a862bee93b12209d632e52b969f4862a5cc2317f1"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "23\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "015241592826bce2eb085cb1672be2fa4ded5ebf6cd11aeb86ea8baa8e3c3190"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "24\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c980ba06317023f8c36588f582544a08802b2c9e623e2869108c8b7af312b8f4"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "24\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "608b44dd99f0faedf9654f16d9e8ac99aeca5b13243a3906ed580665aab9e6e2"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "25\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "254a2065f8ca4363c7ed36d4abebbe8c5aa471067d581d26ad9da6d910bdf3e1"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "25\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4795086ca3d08fa21199f761ca4637b8790572f41c8871a32efeb700b02175b1"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "26\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9ff3489cb34069dba650d0cbd6535c6f21e687d2520f4ec1a8ef55889d36590c"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "26\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b6b2fa0d467c1a30dabccf0e1dc70a2cba2e9925480f98cbb4fba3d3677e3616"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "27\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c22405e357b79a66d91272817ef216c3a106724738cf3a0fbb4d6354e4621dfe"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "27\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "736679e7a9f4a5e66d4f3bd99419772a0ec2a8e2f6462f5fcc5690a4560cc7ea"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "28\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "1c28d91a3fb8b981eb3ce407317cf157608c93c799b5a90cc4abde98ccab051e"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "28\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c13d311e0de51552eb98eebefc2a58501ccb917bba288503408f6f8ef78c770b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "29\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "db62df76468d6f3e493f65a1f4c3d8d74b63b235a3a6d7a091dd4492e2bb1897"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "29\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "3cbaefd8665884888cc58e8b5cbdac36fffb8ed6d4acfb6daba6265892eb8213"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "30\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4b32f0eaa151149f6ab1f53d825bf53810bb605b102bdd7e4c268f7fc58c054b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "30\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "bfccbbed51682d1b55b8cf0aec8e178661e7d9ae59cad1668000b7730d404919"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "31\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "544fda9f00a23f0269da70d976c8511492c0147d113f0671c4d58e8776ea84af"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "31\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "aa0b460335d382f7efe4b46829eae79e8fbd4b78c70ee91c5a64d19becbb1a96"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "32\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "300d1de95b7e11c883d2a946036a22399f7995abfa50731d5dd6130b858fc977"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "32\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "34b99b59a08ccc70a578959013c575d4a5a1592baa877b3232ce408e3a85483b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "33\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "06fadd18de4b5960f80c8b282fe07d4ca5077a1d076325d66be6ccc63634fb21"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "33\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "590e3a720b7bb139282568d4eff3e821e4b25061ce53475a730e00cc275df129"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "34\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ae68d6a8d98473468b3bef071e1a0cac70792e41fc8f3ac28d8e552a9393bf48"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "34\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a052c43446f256429598010e5da9b96e95d5cd7575969d54d409870bebc72594"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "35\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b42b7a5360568b09f11dad131662348f5189766335a98c85f4a7df4e745c0cda"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "35\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "769e57ef47132faca21027177c08ea4a9a65da3ff95f07aa9ff722c7f29c8033"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "36\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e02edbfa892bef19ebe4f7298e9d8e12e3590bea8329d603bba1d667e96b46ed"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "36\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ee79144b98884dcd0463b9ff5f3a1b8b2293cafa946ed1efd70fefb0d673e778"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "37\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "afb2fc94c3680ff0c1fb2d8cae58c00a18c0848d59d89ba6b16a45051d05e6a7"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "37\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d6cd8ad912d14887ed59e332ec6d190ea5ff561f4af63809fc38a30cefa68199"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "38\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c11442e900b7de1f5477839202e89cfa2e715d2cdd4ef412b338c444e6b208be"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "38\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "3fbcbfcb0057470981af91adf11c1c08f0bd9f72cf3fb620e4562002340b50a7"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "39\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "75e142a53e1beb9db5e4f76b6cb2f153142e8c73f4c5949e920dc18764a6c4bf"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "39\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b6d689ef95ecf235fd5f0ba109af7868ff26aac2a76fd22b8ae11562e8f00fdb"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "40\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c2d7fc804983f637d68b21a9f7e856e6d4385f7ddbb58128f3364ab6a6fac612"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "40\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "88cfa8413dd05012df11486878b1d7b473e1d2d31a658336d81b3caf14f37cb3"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "41\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0b6957470d02d58f20bdcb1f76c07efb82f094b32af0e49227d7342be8a37584"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "41\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c16003146748ce23961edd45358f35826b77974a09023e6232a44a71fb3312d2"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "42\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0a9ef301d360188e0f3cb3a93eba35c1bdd1faba6fd69f280d2c20910cf25365"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "42\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "21d2bda81704ec72ab76df66f8b21e2b933681b1371b292262088aec55718291"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "43\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "397dea41b789735335ee2308a81ce12f94b09bea5876ccdcaa01eeaf13c303c7"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "43\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "6d000da0815484858cddd7b167f8d9a7477151619f23ad008ec7c13734b38254"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "44\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d207f9c6d128652b149721099b114e6478ed03c5be9082a464dc03fee00ba79b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "44\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "51438834dccdcfc9824ec7b63e16f00cd476e25530a06aa9ac7a9c5bd7c17082"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "45\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "002f7540111cb09a9f1e6160542c24a197e2a2ba3f8cddac575eb4d1ac78cd38"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "45\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b74abd24b862f4c576c4c752c6a29469bdc33ab9408481f83c9785d022ac6783"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "46\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "494169e7db43a983f290d0adfc672ae95649be07b964cc6583960161d71a44d9"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "46\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "46fe48bdd77381f9f21e696bf068f5dede578c746b20c5f56079a8b65d0a7f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "47\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c9ea62900d6f80ad946144b5249e4d9cc73024c38752b1a8ba6190a97e61ede0"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "47\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "aee247fb6482b82ecee3e500e36790d7a4d220f540227eb8266e00e571e9f5c7"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "48\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d473bd83331b8db4b957af9479725a1666f9d9550086abc50777abca2cbf9529"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "48\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "33c9aaac2b75e7c732548422f405521b3b7ad67692b1f2eb26324f254a2194ca"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "49\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "32843f7bc4ca8103d2dd4c5db10b8664fe419459c47bb43632e4011c48d2cd96"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "49\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ef0635b1c37dd06efb5b4552ff5b5b5a81f0465248acebbb0e6be9908e8aa846"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "50\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "df492a7e5cd2f9956e14cb3c10b5560a9fe375414a349eaafaef14d57a630b1b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "50\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d9059410585e0f225e9e732328cd1144b0c3ea1e4d3ff792a8b4905adb11d1e6"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "51\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a18c78582d4285107d8d88865fce9d05a546bb6e0173f3770733e60268b6ae7d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "51\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "de57569ded3e3e7759ed752755cb65a8c45aaf5c866a8dc10344e788cea43c00"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "52\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ef5e92aac36083a128a1acbaf90a0d428357274cebc7e1f34ae3b104025ed053"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "52\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a0a35e010799dd85707a26a02a3f3a34ca9f709a14fcef7b4fb37359e435ab82"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "53\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "96c3b4fb7ec2293580fe23d755dd204df7f45fa35ff4dce0c1ce094d7f6f1e26"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "53\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e8dbee571c6042cf8c8043d9068f12054729f02f803a715ce15a10ba6d907905"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "54\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "28e6c49e71fa334464ff99bb2cfc84884af2b77efa94dda09f6d4511de75aaf4"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "54\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a2286de9faa904f904e5f09635d9cb3d2df1e20cab07b094e8762b6d24c6e189"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "55\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "f9457bd08e25e764e83ec8b460f652347ddc1382277f847cbd0b486e9602acaa"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "55\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "fe235d25d255a4ea5d15f02a136910e0ee7ddd184118d0a23580af0a16b592b7"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "56\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "2a3378b9bdd1bd6e9fca2b7688608f8af8c145e3d7498b1f13cedde9b5769382"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "56\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0ac66450bf4fe5b2da3236851b7923f3cb186b2a7d529d7d9829edc965d89c4a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "57\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "dc7d8725abfb3e64d28b01ec2f87cd1bb7c247440e75565f4a654e0d022831b7"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "57\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "dd0e8d4b552d49f33cb6d63bc84440ee52ab5f52267621ab2d9fdacb4c96ecfd"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "58\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "bcf5c808e3dd6975b5aef71944bbb67ed552e7ba3ecc207851a99ec33e2ca22a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "58\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "eb5954e1dd2311de541ea4caf69cc6e7cb3b2b1e253e09763cbaee4714d8e99b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "59\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4945860c8ebd22d646bf530eaca95b4eabf7ee54ae2ad21af3c5e7d77982cef9"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "59\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "289e0a372637988d54d125b083b803ccf40a5b60fbabd339d2052a2b4c05d8d9"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "60\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9f0e093fe40a6abfa39a623f52629ea5b16ff784b6685581d1f5e04a769320c8"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "60\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "90f58813d5a3e3042ec4c0b0a8514147763370877fe5bb1c8545ffdf299d7180"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "61\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "457d83b3e856e5d0d33e74f17431c7f62e646184a069c4b0573477e27f0bb996"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "61\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "1324bebc32437923486d4cc3f7ad5c18aba4e3ad7aaaf8a4ef7a0b947af9f7b5"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "62\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "f75d013b4f2280544bf079b4050a46a9db35421ca7cdcd3fb148f346a328da8e"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "62\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b1f3bd22f574553d2cf6bd1246ded56a2c104943e3c5714fe83b4b14b3400832"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "63\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "286915361431358a2a4231fc3d13b7d8b2c68e6aa1257d6023f18b016e9bc3de"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "63\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "940aa80c00a4896a17b8989fcaed4c4643c3f243a2c9ed8788546ee2e825a6ec"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "64\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "bfea261356016bad73caf88cd098b32c88e08796407cd95269ca65401617f129"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "64\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "268dcecc5b24a7bf7747ed354f704aecadf1e20e4897c6547abc4eb6bef89375"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "65\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "180518efe8a96335ae60faf33a56cc3a24516c0e68883fea091fa30fa4589362"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "65\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a0b665332c10d18b7d7a85792fba3ff328a5a23263888b948938daed82e9c6b1"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "66\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "46cac350ae2e3f4b0e7d91f82cc359f20d26e7a1008043d63dbb1f2903e16941"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "66\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "bf488e846314eacbf7dd15d3501a550ae7b6e88111ff46a284d5a5b76aa05206"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "67\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "3d7b2f7f4bc2817dfadef92b444bf760d4c4973452b3a571d2d4f72ae84947f2"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "67\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b7cd280561e2d3fe8504b3aeb5590059a1a4de00d3844a2af3df7c3ae6311ebb"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "68\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "7897e50b735f2276831f50016aa34d688ba3bb7aeddd1c783f7fa75e620686a4"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "68\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "48c24b5536e22074c58814a3fa561d564a8de6de1696c8857ebb55a7eaad5b6b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "69\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a0550b1c871b5a43a9e127f534c32cd6c8ed33c99314b4a34bd501b050ce947d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "69\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "13fee3bc9bc2a5139acea7a73b40b830cb68d62ae07dde8cc1139508ef0ebb1a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "70\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "5391a65670cc0071436421a6a2d694a1f6b1c7265632db992a8f08c4dfbc535d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "70\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ad8f0924f08b8ad0f6e504507bfc71bcb5adaae5b9edd7dbdad8ef82895f8c4b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "71\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "51c80eb068668b79d80e094eccecf5ceef965fb1f2aa7e40a0e39b72a8587ad3"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "71\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d412504ab1e06248b455aa18fa54329c78cf31a4fb9dd91069833aadc369acad"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "72\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "f4004a72cae7744a7a759cf03a555229e3fb8839046674652dd2967d88ffd1d4"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "72\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4433dcf04c899f03b58f64c7326a8138f6c9fab13c102adda0cb4b66545de7c7"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "73\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "eb59f8f2f98c241075f4ddacfe5bc23872f236ccd09f00c2a3b4b8cb187107f8"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "73\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4c251cb4bc9c5ed43c2bc037261cdc28426bd0afa3814c33c648829ccb9e70a4"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "74\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0ebdf522b023e226496c9e662563646a6d0724a8cc0b0a2470ad89ad4aa32bcf"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "74\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "cb1eb93092d9088980301a85c0328945cc93b6952f3d02593845367bd4ed2e2a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "75\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "53fbb7f3d8abeeecb1e30b1f0ae81c9cbfb89fd1f5df35f4a5617ecdd1e28722"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "75\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e49a89b2c62f16c2dd87766f69028738651b99ff0d8fadb9344d510c0066c928"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "76\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "7b7ebbb4b3c0f0130759c5bea2804bd96015954b7ad1d68c900091be2268b115"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "76\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9f8f449d5019e67534792037eddac3feca3ac6eefdfbca6c0c0f74d09a768792"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "77\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "164fc3a44b191eb81193bb4e184865f4538a455db0aacf031d4921a27bd62e6d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "77\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "f32f48c26b9ccff28e2d0514ecd86fc7f26ffa0b3faa5b90c08247219a4936d4"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "78\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "3e0c898c055d659b5dae83608ec190fda22bf91f93449b4d58e6e86f7dbb766d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "78\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "e3194aa455e476177860a0a728bf28cd4b19e758decf313ef192ab03b90b0a61"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "79\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "25b5dfd04845446ce67be5153e1ee326c71c6799000fcecd99dd528b94eac4d1"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "79\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "38d11ec75c867ed140ded90a14610c1f0de1de1db71fc4c97623a263efb4ffa8"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "80\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a1f2d5541e871b472b96d7b6c4f5bb1e57df8f1315a1324826f008fa60c444bd"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "80\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "49c4cf68265929ea74f3cad03af70444b47bded8f4a23340b21c7c9462964e5b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "81\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "5a2d87c7c0e16e837efdf3d4aba460bc22d28b379d8d7bf4a0a00e32176920d4"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "81\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "b471dbf311b83f9981d1accef0b6b5129ffce208a524fb9babf06fe322e5532f"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "82\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "dbfa389b7cc4e926bf36c0c0c2f8f0acaf74ed8772363958c537ba8e1ae05392"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "82\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0830c62eac6a7d99a9ff60f688bd6a22872784caa2286a5f9779f8c8b9b70dc0"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "83\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "49855ef9037500e7e970a352264012b78e87c55835e032ebd9a299793ad58717"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "83\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "7b17cdcca6addb66fb4101278d1f712bf5d41e131dad7150e7f7706d9ba37367"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "84\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "5498a003f024aba6858b1b847ca5be784d2b9915e726bccac8b4e328813750ad"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "84\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c04fb678e0cb013c4bc910bf530aac5fc1242afddbae1bfc4baae66aed89576d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "85\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "17cfe6ff37e0c444ecda793d679bba063b3f59a7f50af442061e8dff894a881b"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "85\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "7f632a485b7527c7eff537d9b72de8021008d5025360d68df161472b68bf8efe"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "86\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a422f63f7d2a8fee52b3fd67138dab199b02e610c018fcab1919fa4448c7a288"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "86\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d4aba412cec698218dc6d956366ffb91d3adb55a74606701cbdf9417014ab7c2"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "87\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "88a8f72cd0e2fcadec34d348ec4cf5e4b16d332f51d56ce985718a372e2dc521"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "87\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "256f5c44fb7774ecd48a520b77310f9a99261d6daaa1772d15d0d7de05d9b311"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "88\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "388be4c0e807ea6f94a87be45b2c89bce7be5d73d588b68b366135a7f50f0370"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "88\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c22d79883ac3e2dca285eefe37761d32085b92c24dadd67629452e9bc98514dd"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "89\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "c27083881bbd145ad355faa3bcde86d34972d01c3ae54f1f435b6e996d030976"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "89\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d77b6a61677798e2a3df8f640f0776254c6b144d1d82106e72a71b120cda9ff5"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "90\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d909baa4aa91cb04fe6f46020dfcda998bb4ba2021c939dea66e5165155a982d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "90\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a0f880d3bd442d386cac6e5029e861cdb3564e5b9a75ac99729bf20132392853"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "91\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ca1593ed5e681a8e60b7355e76e0f4801915bb7f359610f5c0e6dfea12809697"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "91\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "269c962cbe547a1a9271aaedadb1f232f8bc1dc2fa16fdac27768f66fc622b18"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "92\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "a6b7d756fc21b6d44c6c15a27a21f60763cc1a3033dd2e2885396be47fa6fd1f"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "92\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "f569151b6167c5c280a0f9d5b9d1d909402e86328c5044bafd757a3823198b55"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "93\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "1dbd6814409384499cbc14576d425f7f4922764408bf5e5a9658c31eef69085d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "93\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d42886c7c0d3bde022117eb008f8e24f964916540658fb31fbe28adee5873cf6"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "94\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ceca51f3277795b2cfc3b1d7ba9c60a38bda4dbffc913afccee66a8b52c815bb"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "94\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "ac76d8dbe60876eedabe3b17cc137136cde3e55be4aa71ec2c5f627bb5fe2a98"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "95\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d4b26d622f43657d3247344c5846a43b101bf541ab5c27d88f7fe7c800cee187"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "95\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "09130293c0daef9c76c35912579c673536135c124618c9d71afe67321fed3d6a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "96\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "84e575a4e55ff2e05c601406cb8eb916e8e8619c9479f2f5efaf36564cd3a5a5"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "96\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "7af60156015154cbb5e4d0d3ed262919167b4a5ed4329073ea4b3bbca22eda9a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "97\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "da48236945645a9831ae20e45a5d4bf0f4db85f0bf102ba1c2c496074d57f9dd"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "97\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "6346d3003fbb490d06cd2836b5368a3063c406597211d43a0d22de29bac3e90d"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "98\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "0f5cb2c0d2419167d78f0f5bb3eea29467fdda6cf8f5c1df326e01dc44109de3"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "98\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "6a40d6233898f78c653093c071e5ec3b9821cc6e4aa26f88abc83f4e2a197435"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "99\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "4dab77dd73d37fd223f6c3747c55e8c11139af57fb0efa26f0991a73d3aebb9a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "99\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "90b28833cb17c376f4a0ed66e116b26ffbc7e3f6cd4887eba61b63f1d20057c0"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "100\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "d3fe000be68920d2c9a37a17f092b104f348abfbe0903ca54db52a70dddd221a"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "100\r\n",
+      "invalid": false,
+      "passed": true,
+      "exit_status": "0",
+      "output_sha256": "9aa60aa034c2c9d7f18bcadd62d1ce6576304d497afb5b382bea5e4001d8f6e0"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "0\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "101\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "9999\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "10000\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "-1\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "1a\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": " 1\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "1 \r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "fib100",
+      "input": "",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "3d42e3970a836bc2aeafc3e482eea4b2390ecf13c26f7ba2fd9005951700c085"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "0\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "101\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "9999\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "10000\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "-1\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "1a\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": " 1\r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "1 \r\n",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    },
+    {
+      "group": "05_fibonacci",
+      "program": "c5fib",
+      "input": "",
+      "invalid": true,
+      "passed": true,
+      "exit_status": "1",
+      "output_sha256": "e1f705d4584ce41d3e37fd50d50ce9d3891775b2095d0d48bac33a29ce8b4f91"
+    }
+  ]
+}
