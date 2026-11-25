@@ -1,6 +1,6 @@
-# 汇编语言三次作业
+# 汇编语言作业 1-7
 
-按课程图片完成 Hello World、ASCII 表、1..100 求和，另附进制转换课堂练习。源码使用 8086 指令、16 位 DOS EXE 和 INT 21H。
+按课程图片完成第 1-7 次作业，另附进制转换课堂练习。姓名：丁子峻，学号：2454357。源码使用 8086 指令、16 位 DOS EXE 和 INT 21H。
 
 ## 提交内容
 
@@ -9,9 +9,32 @@
 | 1 Hello World | `src/01_hello/hello.asm`、`hellomov.asm` | `bin/hello.exe`、`hellomov.exe` | `reports/01_hello.pdf`，`debug/HELLO_E.DBG`、`HELLO_U.DBG`，`evidence/HELLO_*.TXT` |
 | 2 ASCII 表 | `src/02_ascii/ascloop.asm`、`ascjcc.asm`、`ascii.c` | `bin/ascloop.exe`、`ascjcc.exe`、`asciic.exe` | `reports/02_ascii.pdf`，`evidence/asciic.annotated.txt`、`ASCIIC_U.TXT` |
 | 3 求和 | `src/03_sum/sumreg.asm`、`sumdata.asm`、`sumstack.asm`、`suminput.asm`、`sum.c` | `bin/sumreg.exe`、`sumdata.exe`、`sumstack.exe`、`suminput.exe`、`sumc.exe` | `reports/03_sum.pdf`，`evidence/sumc.annotated.txt`、`SUMC_U.TXT` |
+| 4 乘法表纠错 | `src/04_table/check9.asm`、`check9.c` | `bin/check9.exe`、`c4glob.exe`、`c4local.exe` | [作业4说明](docs/04_table.md)，`evidence/04_table/` |
+| 5 递归 Fibonacci | `src/05_fibonacci/fib100.asm`、`fib100.c` | `bin/fib100.exe`、`c5fib.exe` | [作业5说明](docs/05_fibonacci.md)，`evidence/05_fibonacci/` |
+| 6 两个代码段的月历 | `src/06_calendar/calendar.asm`、`calendar.c` | `bin/calendar.exe`、`c6cal.exe` | [作业6说明](docs/06_calendar.md)，`evidence/06_calendar/` |
+| 7 四模块月历与宏 | `src/07_modules/` 下四个 ASM 及两个 INC | `bin/calmod.exe` | [作业7说明](docs/07_modules.md)，`evidence/07_modules/` |
 | 课堂练习 | `src/extra_conversion/hexdec.asm`、`dechex.asm` | `bin/hexdec.exe`、`dechex.exe` | 本文使用说明及 `evidence/test-results.json` |
 
 `src/common/io.inc` 和 `io_data.inc` 是求和、进制转换的公共依赖，提交这些程序时必须带上。`submissions/` 提供按作业拆分的 ZIP，包含各自必需文件。未将教师提供的 PDF、截图、第三方工具包纳入 Git。
+
+第 4-7 次作业依赖 `src/common/labio.inc`。对应提交包为 `04_table.zip`、`05_fibonacci.zip`、`06_calendar.zip`、`07_modules.zip`；原有 `04_conversion.zip` 是补充课堂练习，不是第 4 次作业。
+
+## 第 4-7 次作业的运行与复现
+
+在 DOSBox-X 内输入 `check9`、`fib100`、`calendar`、`calmod`。Fibonacci 支持完整的 1..100，F(100)=354224848179261915075；月历支持 1900..2099 的全部月份。代码段链接显式使用 PACKCODE=0，保留真实的段间远调用。
+
+```powershell
+python scripts/build_4_7.py
+python scripts/verify_4_7.py
+python scripts/debug_4_7.py
+python scripts/annotate_4_7.py
+python scripts/docs_4_7.py
+python scripts/package_4_7.py
+```
+
+新增 7542 项实际 8086 DOS 测试全部通过：作业4 86 项、作业5 220 项、作业6 4824 项、作业7 2412 项。覆盖三种月历程序各 2400 个月份、汇编与 C 的全部 F(1)..F(100)、非法输入与 EOF，以及乘法表 81 个单错误变体。完整核查约需 6-7 分钟，`--smoke` 仅作快速检查，会重写 tests.json；正式打包前需运行完整核查。
+
+`evidence/debug-4-7.json` 保存 8 份真实 DEBUG 日志的检查结果。Markdown 包含调试过程、CS:IP/SP 记录、C 反汇编注释入口和学习心得参考；输入路径与 DEBUG 状态观察的范围均有明确说明。README、报告和 ZIP 已填写姓名、学号。
 
 ## 本机运行
 

@@ -31,5 +31,7 @@ try {
         & wdis "build/$name.obj" "-l=evidence/listings/$name.dis.txt"
         if ($LASTEXITCODE -ne 0) { throw "Disassembly failed: $name" }
     }
-    Write-Host 'Built 10 assembly programs and 2 DOS C programs.'
+    Write-Host 'Built assignments 1-3 and the conversion exercise.'
+    & python (Join-Path $PSScriptRoot 'build_4_7.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Assignments 4-7 build failed' }
 } finally { Pop-Location }

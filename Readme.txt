@@ -3,10 +3,12 @@
 专业：（提交前填写）
 年级：（提交前填写）
 课程名称：汇编语言及系统程序设计
-内容：三次平时作业 + 进制转换课堂练习
+内容：第 1-7 次平时作业 + 进制转换课堂练习
 整理日期：2026-10-22
 源文件、提交清单、构建方式、运行说明：见 README.md
 实验报告：reports/01_hello.pdf、02_ascii.pdf、03_sum.pdf
+第 4-7 次说明：docs/04_table.md、05_fibonacci.md、06_calendar.md、07_modules.md
+第 4-7 次更新日期：2026-11-25；新增 7542 项实际 DOS 测试、8 份 DEBUG 记录通过。
 按作业拆分的提交包：submissions/
 完整验证记录：evidence/test-results.json
 环境：DOSBox-X 2026.10.01 + 内置 DEBUG；Open Watcom 2.0 2026-10-01 固定版本。
