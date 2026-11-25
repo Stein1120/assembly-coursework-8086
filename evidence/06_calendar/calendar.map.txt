@@ -1,0 +1,65 @@
+Open Watcom Linker Version 2.0 beta Oct  1 2026 06:41:58 (64-bit)
+Copyright (c) 2002-2026 The Open Watcom Contributors. All Rights Reserved.
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       26/11/25 13:36:45
+Executable Image: bin/calendar.exe
+creating a DOS executable
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+=======                =====          =====          =======         ====
+
+DATASEG                DATA           AUTO           0000:0000       000000f5
+STACKSEG               STACK          AUTO           0000:0100       00001000
+MAINCODE               CODE           AUTO           0110:0000       00000198
+CALCCODE               CODE           AUTO           012a:0000       000000b0
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+=======        ======
+
+Module: build/lab47/calendar.obj(build/lab47/calendar.obj)
+0000:0001*     year
+0000:0003*     month
+0110:0000*     start
+0110:0005*     input_call
+0110:0008*     input_after
+0110:0011*     calc_call
+0110:0016*     calc_after
+0110:0020*     finish_cal
+0110:001d*     view_call
+012a:0000*     CalcMonth
+012a:0059*     MonthDays
+012a:007b*     IsLeap
+012a:0058*     calc_ret
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  1000 (4096.)
+Memory size:  1350 (4944.)
+Entry point address: 0110:0000
+Link time: 00:00.02

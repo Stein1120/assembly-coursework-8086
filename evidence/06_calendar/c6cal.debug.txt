@@ -1,0 +1,57 @@
+-u cs:0230 02c0
+0E02:0230 B82C00            MOV     AX,002C
+0E02:0233 E85102            CALL    0487
+0E02:0236 53                PUSH    BX
+0E02:0237 51                PUSH    CX
+0E02:0238 52                PUSH    DX
+0E02:0239 56                PUSH    SI
+0E02:023A 57                PUSH    DI
+0E02:023B 55                PUSH    BP
+0E02:023C 89E5              MOV     BP,SP
+0E02:023E 81EC1800          SUB     SP,0018
+0E02:0242 B87800            MOV     AX,0078
+0E02:0245 50                PUSH    AX
+0E02:0246 E8A403            CALL    05ED
+0E02:0249 83C402            ADD     SP,+02
+0E02:024C 8D46F6            LEA     AX,[BP-0A]
+0E02:024F E8BEFD            CALL    0010
+0E02:0252 85C0              TEST    AX,AX
+0E02:0254 7503              JNZ     0259
+0E02:0256 E90700            JMP     0260
+0E02:0259 817EF66C07        CMP     WORD PTR [BP-0A],076C
+0E02:025E 7302              JAE     0262
+0E02:0260 EB07              JMP     0269
+0E02:0262 817EF63308        CMP     WORD PTR [BP-0A],0833
+0E02:0267 7603              JBE     026C
+0E02:0269 E9FF01            JMP     046B
+0E02:026C B89800            MOV     AX,0098
+0E02:026F 50                PUSH    AX
+0E02:0270 E87A03            CALL    05ED
+0E02:0273 83C402            ADD     SP,+02
+0E02:0276 8D46F8            LEA     AX,[BP-08]
+0E02:0279 E894FD            CALL    0010
+0E02:027C 85C0              TEST    AX,AX
+0E02:027E 7503              JNZ     0283
+0E02:0280 E90600            JMP     0289
+0E02:0283 837EF801          CMP     WORD PTR [BP-08],+01
+0E02:0287 7302              JAE     028B
+0E02:0289 EB06              JMP     0291
+0E02:028B 837EF80C          CMP     WORD PTR [BP-08],+0C
+0E02:028F 7603              JBE     0294
+0E02:0291 E9D701            JMP     046B
+0E02:0294 8B5EF8            MOV     BX,[BP-08]
+0E02:0297 D1E3              SHL     BX,1
+0E02:0299 FFB76801          PUSH    WORD PTR [BX+0168]
+0E02:029D FF76F6            PUSH    WORD PTR [BP-0A]
+0E02:02A0 B8B400            MOV     AX,00B4
+0E02:02A3 50                PUSH    AX
+0E02:02A4 E84603            CALL    05ED
+0E02:02A7 83C406            ADD     SP,+06
+0E02:02AA 8B56F8            MOV     DX,[BP-08]
+0E02:02AD 8B46F6            MOV     AX,[BP-0A]
+0E02:02B0 E802FF            CALL    01B5
+0E02:02B3 8946FA            MOV     [BP-06],AX
+0E02:02B6 C746FE0000        MOV     WORD PTR [BP-02],0000
+0E02:02BB E90000            JMP     02BE
+0E02:02BE 8B46FE            MOV     AX,[BP-02]
+-q

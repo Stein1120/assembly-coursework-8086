@@ -1,0 +1,599 @@
+; 实际 WDIS 反汇编 + 中文注释。编译：wcc -0 -ms -bt=dos -od -d1。
+; 左侧偏移相对于 OMF 的 _TEXT；外部 CALL/数据符号尚需链接重定位。
+; .debug.txt 是最终 EXE 的 DEBUG 反汇编；不能将对象中的 E8 00 00 当最终地址。
+
+Module: src/06_calendar/calendar.c
+GROUP: 'DGROUP' CONST,CONST2,_DATA
+
+Segment: _TEXT BYTE USE16 00000472 bytes
+0000				readnum_:
+0000  50				push		ax
+0001  B8 1C 00				mov		ax,0x001c
+0004  E8 00 00				call		__STK
+0007  58				pop		ax
+0008  53				push		bx
+0009  51				push		cx
+000A  52				push		dx
+000B  56				push		si
+000C  57				push		di
+000D  55				push		bp
+000E  89 E5				mov		bp,sp
+0010  81 EC 0E 00			sub		sp,0x000e
+0014  89 46 F4				mov		-0xc[bp],ax
+0017  C7 46 FA 00 00			mov		word ptr -0x6[bp],0x0000
+001C  C7 46 FC 00 00			mov		word ptr -0x4[bp],0x0000
+0021  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+0026  E9 00 00				jmp		L$1
+0029				L$1:
+0029  83 3E 02 00 00			cmp		word ptr ___iob+0x2,0x0000
+002E  7F 03				jg		L$2
+0030  E9 13 00				jmp		L$3
+0033				L$2:
+0033  8B 1E 00 00			mov		bx,___iob
+0037  8A 07				mov		al,[bx]
+0039  30 E4				xor		ah,ah
+003B  2D 0D 00				sub		ax,0x000d
+003E  3D 0D 00				cmp		ax,0x000d
+0041  76 03				jbe		L$3
+0043  E9 0C 00				jmp		L$4
+0046				L$3:
+0046  B8 00 00				mov		ax,offset ___iob
+0049  E8 00 00				call		fgetc_
+004C  89 46 F2				mov		-0xe[bp],ax
+004F  E9 13 00				jmp		L$5
+0052				L$4:
+0052  FF 0E 02 00			dec		word ptr ___iob+0x2
+0056  8B 1E 00 00			mov		bx,___iob
+005A  FF 06 00 00			inc		word ptr ___iob
+005E  8A 07				mov		al,[bx]
+0060  30 E4				xor		ah,ah
+0062  89 46 F2				mov		-0xe[bp],ax
+0065				L$5:
+0065  8B 46 F2				mov		ax,-0xe[bp]
+0068  89 46 F8				mov		-0x8[bp],ax
+006B  83 7E F8 0A			cmp		word ptr -0x8[bp],0x000a
+006F  74 03				je		L$6
+0071  E9 02 00				jmp		L$7
+0074				L$6:
+0074  EB 06				jmp		L$8
+0076				L$7:
+0076  83 7E F8 FF			cmp		word ptr -0x8[bp],0xffff
+007A  75 03				jne		L$9
+007C				L$8:
+007C  E9 38 00				jmp		L$15
+007F				L$9:
+007F  FF 46 FA				inc		word ptr -0x6[bp]
+0082  83 7E FA 04			cmp		word ptr -0x6[bp],0x0004
+0086  7F 09				jg		L$10
+0088  83 7E F8 30			cmp		word ptr -0x8[bp],0x0030
+008C  7C 03				jl		L$10
+008E  E9 02 00				jmp		L$11
+0091				L$10:
+0091  EB 06				jmp		L$12
+0093				L$11:
+0093  83 7E F8 39			cmp		word ptr -0x8[bp],0x0039
+0097  7E 08				jle		L$13
+0099				L$12:
+0099  C7 46 FC 01 00			mov		word ptr -0x4[bp],0x0001
+009E  E9 13 00				jmp		L$14
+00A1				L$13:
+00A1  8B 46 FE				mov		ax,-0x2[bp]
+00A4  BA 0A 00				mov		dx,0x000a
+00A7  F7 E2				mul		dx
+00A9  8B 56 F8				mov		dx,-0x8[bp]
+00AC  83 EA 30				sub		dx,0x0030
+00AF  01 D0				add		ax,dx
+00B1  89 46 FE				mov		-0x2[bp],ax
+00B4				L$14:
+00B4  E9 72 FF				jmp		L$1
+00B7				L$15:
+00B7  83 7E FA 00			cmp		word ptr -0x6[bp],0x0000
+00BB  74 06				je		L$16
+00BD  83 7E FC 00			cmp		word ptr -0x4[bp],0x0000
+00C1  74 08				je		L$17
+00C3				L$16:
+00C3  C7 46 F6 00 00			mov		word ptr -0xa[bp],0x0000
+00C8  E9 0D 00				jmp		L$18
+00CB				L$17:
+00CB  8B 46 FE				mov		ax,-0x2[bp]
+00CE  8B 5E F4				mov		bx,-0xc[bp]
+00D1  89 07				mov		[bx],ax
+00D3  C7 46 F6 01 00			mov		word ptr -0xa[bp],0x0001
+00D8				L$18:
+00D8  8B 46 F6				mov		ax,-0xa[bp]
+00DB  89 EC				mov		sp,bp
+00DD  5D				pop		bp
+00DE  5F				pop		di
+00DF  5E				pop		si
+00E0  5A				pop		dx
+00E1  59				pop		cx
+00E2  5B				pop		bx
+00E3  C3				ret
+
+Routine Size: 228 bytes,    Routine Base: _TEXT + 0000
+
+00E4				leap_:
+00E4  50				push		ax
+00E5  B8 14 00				mov		ax,0x0014
+00E8  E8 00 00				call		__STK
+00EB  58				pop		ax
+00EC  53				push		bx
+00ED  51				push		cx
+00EE  52				push		dx
+00EF  56				push		si
+00F0  57				push		di
+00F1  55				push		bp
+00F2  89 E5				mov		bp,sp
+00F4  81 EC 06 00			sub		sp,0x0006
+00F8  89 46 FA				mov		-0x6[bp],ax
+00FB  F6 46 FA 03			test		byte ptr -0x6[bp],0x03
+00FF  75 03				jne		L$19
+0101  E9 03 00				jmp		L$20
+0104				L$19:
+0104  E9 26 00				jmp		L$23
+0107				L$20:
+0107  B9 64 00				mov		cx,0x0064
+010A  8B 5E FA				mov		bx,-0x6[bp]
+010D  31 D2				xor		dx,dx
+010F  89 D8				mov		ax,bx
+0111  F7 F1				div		cx
+0113  85 D2				test		dx,dx
+0115  74 03				je		L$21
+0117  E9 10 00				jmp		L$22
+011A				L$21:
+011A  B9 90 01				mov		cx,0x0190
+011D  8B 5E FA				mov		bx,-0x6[bp]
+0120  31 D2				xor		dx,dx
+0122  89 D8				mov		ax,bx
+0124  F7 F1				div		cx
+0126  85 D2				test		dx,dx
+0128  75 03				jne		L$23
+012A				L$22:
+012A  E9 02 00				jmp		L$24
+012D				L$23:
+012D  EB 07				jmp		L$25
+012F				L$24:
+012F  C7 46 FE 01 00			mov		word ptr -0x2[bp],0x0001
+0134  EB 05				jmp		L$26
+0136				L$25:
+0136  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+013B				L$26:
+013B  8B 46 FE				mov		ax,-0x2[bp]
+013E  89 46 FC				mov		-0x4[bp],ax
+0141  8B 46 FC				mov		ax,-0x4[bp]
+0144  89 EC				mov		sp,bp
+0146  5D				pop		bp
+0147  5F				pop		di
+0148  5E				pop		si
+0149  5A				pop		dx
+014A  59				pop		cx
+014B  5B				pop		bx
+014C  C3				ret
+
+Routine Size: 105 bytes,    Routine Base: _TEXT + 00E4
+
+014D				month_days_:
+014D  50				push		ax
+014E  B8 14 00				mov		ax,0x0014
+0151  E8 00 00				call		__STK
+0154  58				pop		ax
+0155  53				push		bx
+0156  51				push		cx
+0157  56				push		si
+0158  57				push		di
+0159  55				push		bp
+015A  89 E5				mov		bp,sp
+015C  81 EC 08 00			sub		sp,0x0008
+0160  89 46 F8				mov		-0x8[bp],ax
+0163  89 56 FA				mov		-0x6[bp],dx
+0166  83 7E FA 02			cmp		word ptr -0x6[bp],0x0002
+016A  75 03				jne		L$27
+016C  E9 02 00				jmp		L$28
+016F				L$27:
+016F  EB 0A				jmp		L$29
+0171				L$28:
+0171  8B 46 F8				mov		ax,-0x8[bp]
+0174  E8 00 00				call		leap_
+0177  85 C0				test		ax,ax
+0179  75 02				jne		L$30
+017B				L$29:
+017B  EB 07				jmp		L$31
+017D				L$30:
+017D  C7 46 FE 01 00			mov		word ptr -0x2[bp],0x0001
+0182  EB 05				jmp		L$32
+0184				L$31:
+0184  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+0189				L$32:
+0189  8B 5E FA				mov		bx,-0x6[bp]
+018C  8A 87 FF FF			mov		al,DGROUP:L$98-0x1[bx]
+0190  30 E4				xor		ah,ah
+0192  8B 5E FE				mov		bx,-0x2[bp]
+0195  01 C3				add		bx,ax
+0197  89 5E FC				mov		-0x4[bp],bx
+019A  8B 46 FC				mov		ax,-0x4[bp]
+019D  89 EC				mov		sp,bp
+019F  5D				pop		bp
+01A0  5F				pop		di
+01A1  5E				pop		si
+01A2  59				pop		cx
+01A3  5B				pop		bx
+01A4  C3				ret
+
+Routine Size: 88 bytes,    Routine Base: _TEXT + 014D
+
+01A5				first_day_:
+01A5  50				push		ax
+01A6  B8 16 00				mov		ax,0x0016
+01A9  E8 00 00				call		__STK
+01AC  58				pop		ax
+01AD  53				push		bx
+01AE  51				push		cx
+01AF  56				push		si
+01B0  57				push		di
+01B1  55				push		bp
+01B2  89 E5				mov		bp,sp
+01B4  81 EC 0A 00			sub		sp,0x000a
+01B8  89 46 F6				mov		-0xa[bp],ax
+01BB  89 56 F8				mov		-0x8[bp],dx
+01BE  C7 46 FE 01 00			mov		word ptr -0x2[bp],0x0001
+01C3  C7 46 FC 6C 07			mov		word ptr -0x4[bp],0x076c
+01C8  E9 00 00				jmp		L$33
+01CB				L$33:
+01CB  8B 46 FC				mov		ax,-0x4[bp]
+01CE  3B 46 F6				cmp		ax,-0xa[bp]
+01D1  72 03				jb		L$34
+01D3  E9 0F 00				jmp		L$35
+01D6				L$34:
+01D6  8B 46 FC				mov		ax,-0x4[bp]
+01D9  E8 00 00				call		leap_
+01DC  40				inc		ax
+01DD  01 46 FE				add		-0x2[bp],ax
+01E0  FF 46 FC				inc		word ptr -0x4[bp]
+01E3  EB E6				jmp		L$33
+01E5				L$35:
+01E5  C7 46 FC 01 00			mov		word ptr -0x4[bp],0x0001
+01EA				L$36:
+01EA  8B 46 FC				mov		ax,-0x4[bp]
+01ED  3B 46 F8				cmp		ax,-0x8[bp]
+01F0  72 03				jb		L$37
+01F2  E9 11 00				jmp		L$38
+01F5				L$37:
+01F5  8B 56 FC				mov		dx,-0x4[bp]
+01F8  8B 46 F6				mov		ax,-0xa[bp]
+01FB  E8 00 00				call		month_days_
+01FE  01 46 FE				add		-0x2[bp],ax
+0201  FF 46 FC				inc		word ptr -0x4[bp]
+0204  EB E4				jmp		L$36
+0206				L$38:
+0206  B9 07 00				mov		cx,0x0007
+0209  8B 5E FE				mov		bx,-0x2[bp]
+020C  31 D2				xor		dx,dx
+020E  89 D8				mov		ax,bx
+0210  F7 F1				div		cx
+0212  89 56 FA				mov		-0x6[bp],dx
+0215  8B 46 FA				mov		ax,-0x6[bp]
+0218  89 EC				mov		sp,bp
+021A  5D				pop		bp
+021B  5F				pop		di
+021C  5E				pop		si
+021D  59				pop		cx
+021E  5B				pop		bx
+021F  C3				ret
+
+Routine Size: 123 bytes,    Routine Base: _TEXT + 01A5
+
+0220				main_:
+0220  B8 2C 00				mov		ax,0x002c
+0223  E8 00 00				call		__STK
+0226  53				push		bx
+0227  51				push		cx
+0228  52				push		dx
+0229  56				push		si
+022A  57				push		di
+022B  55				push		bp
+022C  89 E5				mov		bp,sp
+022E  81 EC 18 00			sub		sp,0x0018
+0232  B8 56 00				mov		ax,offset DGROUP:L$92
+0235  50				push		ax
+0236  E8 00 00				call		printf_
+0239  83 C4 02				add		sp,0x0002
+023C  8D 46 F6				lea		ax,-0xa[bp]
+023F  E8 00 00				call		readnum_
+0242  85 C0				test		ax,ax
+0244  75 03				jne		L$39
+0246  E9 07 00				jmp		L$40
+0249				L$39:
+0249  81 7E F6 6C 07			cmp		word ptr -0xa[bp],0x076c
+024E  73 02				jae		L$41
+0250				L$40:
+0250  EB 07				jmp		L$42
+0252				L$41:
+0252  81 7E F6 33 08			cmp		word ptr -0xa[bp],0x0833
+0257  76 03				jbe		L$43
+0259				L$42:
+0259  E9 FF 01				jmp		L$78
+025C				L$43:
+025C  B8 76 00				mov		ax,offset DGROUP:L$93
+025F  50				push		ax
+0260  E8 00 00				call		printf_
+0263  83 C4 02				add		sp,0x0002
+0266  8D 46 F8				lea		ax,-0x8[bp]
+0269  E8 00 00				call		readnum_
+026C  85 C0				test		ax,ax
+026E  75 03				jne		L$44
+0270  E9 06 00				jmp		L$45
+0273				L$44:
+0273  83 7E F8 01			cmp		word ptr -0x8[bp],0x0001
+0277  73 02				jae		L$46
+0279				L$45:
+0279  EB 06				jmp		L$47
+027B				L$46:
+027B  83 7E F8 0C			cmp		word ptr -0x8[bp],0x000c
+027F  76 03				jbe		L$48
+0281				L$47:
+0281  E9 D7 01				jmp		L$78
+0284				L$48:
+0284  8B 5E F8				mov		bx,-0x8[bp]
+0287  D1 E3				shl		bx,0x01
+0289  FF B7 0A 00			push		word ptr DGROUP:L$99[bx]
+028D  FF 76 F6				push		word ptr -0xa[bp]
+0290  B8 92 00				mov		ax,offset DGROUP:L$94
+0293  50				push		ax
+0294  E8 00 00				call		printf_
+0297  83 C4 06				add		sp,0x0006
+029A  8B 56 F8				mov		dx,-0x8[bp]
+029D  8B 46 F6				mov		ax,-0xa[bp]
+02A0  E8 00 00				call		first_day_
+02A3  89 46 FA				mov		-0x6[bp],ax
+02A6  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+02AB  E9 00 00				jmp		L$49
+02AE				L$49:
+02AE  8B 46 FE				mov		ax,-0x2[bp]
+02B1  3B 46 FA				cmp		ax,-0x6[bp]
+02B4  72 03				jb		L$50
+02B6  E9 0F 00				jmp		L$51
+02B9				L$50:
+02B9  B8 AE 00				mov		ax,offset DGROUP:L$95
+02BC  50				push		ax
+02BD  E8 00 00				call		printf_
+02C0  83 C4 02				add		sp,0x0002
+02C3  FF 46 FE				inc		word ptr -0x2[bp]
+02C6  EB E6				jmp		L$49
+02C8				L$51:
+02C8  C7 46 FC 01 00			mov		word ptr -0x4[bp],0x0001
+02CD				L$52:
+02CD  8B 56 F8				mov		dx,-0x8[bp]
+02D0  8B 46 F6				mov		ax,-0xa[bp]
+02D3  E8 00 00				call		month_days_
+02D6  3B 46 FC				cmp		ax,-0x4[bp]
+02D9  73 03				jae		L$53
+02DB  E9 07 01				jmp		L$70
+02DE				L$53:
+02DE  FF 76 FC				push		word ptr -0x4[bp]
+02E1  B8 B2 00				mov		ax,offset DGROUP:L$96
+02E4  50				push		ax
+02E5  E8 00 00				call		printf_
+02E8  83 C4 04				add		sp,0x0004
+02EB  FF 46 FA				inc		word ptr -0x6[bp]
+02EE  83 7E FA 07			cmp		word ptr -0x6[bp],0x0007
+02F2  75 03				jne		L$54
+02F4  E9 03 00				jmp		L$55
+02F7				L$54:
+02F7  E9 6E 00				jmp		L$62
+02FA				L$55:
+02FA  F6 06 15 00 04			test		byte ptr ___iob+0x15,0x04
+02FF  75 0F				jne		L$56
+0301  A1 18 00				mov		ax,___iob+0x18
+0304  2B 06 10 00			sub		ax,___iob+0x10
+0308  3D 01 00				cmp		ax,0x0001
+030B  76 03				jbe		L$56
+030D  E9 0F 00				jmp		L$57
+0310				L$56:
+0310  BA 0E 00				mov		dx,offset ___iob+0xe
+0313  B8 0A 00				mov		ax,0x000a
+0316  E8 00 00				call		fputc_
+0319  89 46 F0				mov		-0x10[bp],ax
+031C  E9 41 00				jmp		L$61
+031F				L$57:
+031F  8B 1E 0E 00			mov		bx,___iob+0xe
+0323  C6 07 0A				mov		byte ptr [bx],0x0a
+0326  8A 1F				mov		bl,[bx]
+0328  80 FB 0A				cmp		bl,0x0a
+032B  74 03				je		L$58
+032D  E9 0F 00				jmp		L$59
+0330				L$58:
+0330  BA 0E 00				mov		dx,offset ___iob+0xe
+0333  B8 0A 00				mov		ax,0x000a
+0336  E8 00 00				call		fputc_
+0339  89 46 F2				mov		-0xe[bp],ax
+033C  E9 18 00				jmp		L$60
+033F				L$59:
+033F  80 0E 15 00 10			or		byte ptr ___iob+0x15,0x10
+0344  FF 06 10 00			inc		word ptr ___iob+0x10
+0348  8B 1E 0E 00			mov		bx,___iob+0xe
+034C  FF 06 0E 00			inc		word ptr ___iob+0xe
+0350  8A 07				mov		al,[bx]
+0352  30 E4				xor		ah,ah
+0354  89 46 F2				mov		-0xe[bp],ax
+0357				L$60:
+0357  8B 46 F2				mov		ax,-0xe[bp]
+035A  89 46 F0				mov		-0x10[bp],ax
+035D  E9 00 00				jmp		L$61
+0360				L$61:
+0360  C7 46 FA 00 00			mov		word ptr -0x6[bp],0x0000
+0365  E9 77 00				jmp		L$69
+0368				L$62:
+0368  8B 56 F8				mov		dx,-0x8[bp]
+036B  8B 46 F6				mov		ax,-0xa[bp]
+036E  E8 00 00				call		month_days_
+0371  3B 46 FC				cmp		ax,-0x4[bp]
+0374  77 03				ja		L$63
+0376  E9 66 00				jmp		L$69
+0379				L$63:
+0379  F6 06 15 00 04			test		byte ptr ___iob+0x15,0x04
+037E  75 0F				jne		L$64
+0380  A1 18 00				mov		ax,___iob+0x18
+0383  2B 06 10 00			sub		ax,___iob+0x10
+0387  3D 01 00				cmp		ax,0x0001
+038A  76 03				jbe		L$64
+038C  E9 0F 00				jmp		L$65
+038F				L$64:
+038F  BA 0E 00				mov		dx,offset ___iob+0xe
+0392  B8 20 00				mov		ax,0x0020
+0395  E8 00 00				call		fputc_
+0398  89 46 EE				mov		-0x12[bp],ax
+039B  E9 41 00				jmp		L$69
+039E				L$65:
+039E  8B 1E 0E 00			mov		bx,___iob+0xe
+03A2  C6 07 20				mov		byte ptr [bx],0x20
+03A5  8A 1F				mov		bl,[bx]
+03A7  80 FB 0A				cmp		bl,0x0a
+03AA  74 03				je		L$66
+03AC  E9 0F 00				jmp		L$67
+03AF				L$66:
+03AF  BA 0E 00				mov		dx,offset ___iob+0xe
+03B2  B8 0A 00				mov		ax,0x000a
+03B5  E8 00 00				call		fputc_
+03B8  89 46 EC				mov		-0x14[bp],ax
+03BB  E9 18 00				jmp		L$68
+03BE				L$67:
+03BE  80 0E 15 00 10			or		byte ptr ___iob+0x15,0x10
+03C3  FF 06 10 00			inc		word ptr ___iob+0x10
+03C7  8B 1E 0E 00			mov		bx,___iob+0xe
+03CB  FF 06 0E 00			inc		word ptr ___iob+0xe
+03CF  8A 07				mov		al,[bx]
+03D1  30 E4				xor		ah,ah
+03D3  89 46 EC				mov		-0x14[bp],ax
+03D6				L$68:
+03D6  8B 46 EC				mov		ax,-0x14[bp]
+03D9  89 46 EE				mov		-0x12[bp],ax
+03DC  E9 00 00				jmp		L$69
+03DF				L$69:
+03DF  FF 46 FC				inc		word ptr -0x4[bp]
+03E2  E9 E8 FE				jmp		L$52
+03E5				L$70:
+03E5  83 7E FA 00			cmp		word ptr -0x6[bp],0x0000
+03E9  75 03				jne		L$71
+03EB  E9 66 00				jmp		L$77
+03EE				L$71:
+03EE  F6 06 15 00 04			test		byte ptr ___iob+0x15,0x04
+03F3  75 0F				jne		L$72
+03F5  A1 18 00				mov		ax,___iob+0x18
+03F8  2B 06 10 00			sub		ax,___iob+0x10
+03FC  3D 01 00				cmp		ax,0x0001
+03FF  76 03				jbe		L$72
+0401  E9 0F 00				jmp		L$73
+0404				L$72:
+0404  BA 0E 00				mov		dx,offset ___iob+0xe
+0407  B8 0A 00				mov		ax,0x000a
+040A  E8 00 00				call		fputc_
+040D  89 46 EA				mov		-0x16[bp],ax
+0410  E9 41 00				jmp		L$77
+0413				L$73:
+0413  8B 1E 0E 00			mov		bx,___iob+0xe
+0417  C6 07 0A				mov		byte ptr [bx],0x0a
+041A  8A 1F				mov		bl,[bx]
+041C  80 FB 0A				cmp		bl,0x0a
+041F  74 03				je		L$74
+0421  E9 0F 00				jmp		L$75
+0424				L$74:
+0424  BA 0E 00				mov		dx,offset ___iob+0xe
+0427  B8 0A 00				mov		ax,0x000a
+042A  E8 00 00				call		fputc_
+042D  89 46 E8				mov		-0x18[bp],ax
+0430  E9 18 00				jmp		L$76
+0433				L$75:
+0433  80 0E 15 00 10			or		byte ptr ___iob+0x15,0x10
+0438  FF 06 10 00			inc		word ptr ___iob+0x10
+043C  8B 1E 0E 00			mov		bx,___iob+0xe
+0440  FF 06 0E 00			inc		word ptr ___iob+0xe
+0444  8A 07				mov		al,[bx]
+0446  30 E4				xor		ah,ah
+0448  89 46 E8				mov		-0x18[bp],ax
+044B				L$76:
+044B  8B 46 E8				mov		ax,-0x18[bp]
+044E  89 46 EA				mov		-0x16[bp],ax
+0451  E9 00 00				jmp		L$77
+0454				L$77:
+0454  C7 46 F4 00 00			mov		word ptr -0xc[bp],0x0000
+0459  EB 0B				jmp		L$79
+045B				L$78:
+045B  B8 B6 00				mov		ax,offset DGROUP:L$97
+045E  E8 00 00				call		puts_
+0461  C7 46 F4 01 00			mov		word ptr -0xc[bp],0x0001
+0466				L$79:
+0466  8B 46 F4				mov		ax,-0xc[bp]
+0469  89 EC				mov		sp,bp
+046B  5D				pop		bp
+046C  5F				pop		di
+046D  5E				pop		si
+046E  5A				pop		dx
+046F  59				pop		cx
+0470  5B				pop		bx
+0471  C3				ret
+
+Routine Size: 594 bytes,    Routine Base: _TEXT + 0220
+
+No disassembly errors
+
+Segment: CONST WORD USE16 000000C5 bytes
+0000				L$80:
+0000  4A 61 6E 75 61 72 79 00                         January.
+0008				L$81:
+0008  46 65 62 72 75 61 72 79 00                      February.
+0011				L$82:
+0011  4D 61 72 63 68 00                               March.
+0017				L$83:
+0017  41 70 72 69 6C 00                               April.
+001D				L$84:
+001D  4D 61 79 00                                     May.
+0021				L$85:
+0021  4A 75 6E 65 00                                  June.
+0026				L$86:
+0026  4A 75 6C 79 00                                  July.
+002B				L$87:
+002B  41 75 67 75 73 74 00                            August.
+0032				L$88:
+0032  53 65 70 74 65 6D 62 65 72 00                   September.
+003C				L$89:
+003C  4F 63 74 6F 62 65 72 00                         October.
+0044				L$90:
+0044  4E 6F 76 65 6D 62 65 72 00                      November.
+004D				L$91:
+004D  44 65 63 65 6D 62 65 72 00                      December.
+0056				L$92:
+0056  50 6C 65 61 73 65 20 69 6E 70 75 74 20 79 65 61 Please input yea
+0066  72 20 28 31 39 30 30 2D 32 30 39 39 29 3A 20 00 r (1900-2099): .
+0076				L$93:
+0076  50 6C 65 61 73 65 20 69 6E 70 75 74 20 6D 6F 6E Please input mon
+0086  74 68 20 28 31 2D 31 32 29 3A 20 00             th (1-12): .
+0092				L$94:
+0092  25 75 20 25 73 0A 53 75 20 4D 6F 20 54 75 20 57 %u %s.Su Mo Tu W
+00A2  65 20 54 68 20 46 72 20 53 61 0A 00             e Th Fr Sa..
+00AE				L$95:
+00AE  20 20 20 00                                        .
+00B2				L$96:
+00B2  25 32 75 00                                     %2u.
+00B6				L$97:
+00B6  49 6E 76 61 6C 69 64 20 69 6E 70 75 74 2E 00    Invalid input..
+
+Segment: CONST2 WORD USE16 00000000 bytes
+
+Segment: _DATA WORD USE16 00000024 bytes
+0000				L$98:
+0000  1F 1C 1F 1E 1F 1E 1F 1F 1E 1F                   ..........
+000A				L$99:
+000A  1E 1F                                           ..
+000C  00 00                                           DW	offset DGROUP:L$80
+000E  08 00                                           DW	offset DGROUP:L$81
+0010  11 00                                           DW	offset DGROUP:L$82
+0012  17 00                                           DW	offset DGROUP:L$83
+0014  1D 00                                           DW	offset DGROUP:L$84
+0016  21 00                                           DW	offset DGROUP:L$85
+0018  26 00                                           DW	offset DGROUP:L$86
+001A  2B 00                                           DW	offset DGROUP:L$87
+001C  32 00                                           DW	offset DGROUP:L$88
+001E  3C 00                                           DW	offset DGROUP:L$89
+0020  44 00                                           DW	offset DGROUP:L$90
+0022  4D 00                                           DW	offset DGROUP:L$91
+

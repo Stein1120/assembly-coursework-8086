@@ -1,0 +1,25 @@
+u cs:0000 002f
+t
+t
+e ds:0001 ea 07
+e ds:0003 0b 00
+r ax
+07ea
+r dx
+000b
+r ip
+0011
+r
+d ss:sp l 10
+t
+r
+d ss:sp l 10
+u cs:0000 0058
+g cs:0058
+r
+d ss:sp l 10
+t
+r
+d ss:sp l 10
+g
+q
