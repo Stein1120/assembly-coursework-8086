@@ -1,0 +1,45 @@
+Module: $PROJECT\src\08_salary\fill.asm
+
+Segment: data PARA USE16 00000000 bytes
+
+Segment: table PARA USE16 00000000 bytes
+
+Segment: code PARA USE16 00000050 bytes
+0000				FillTable:
+0000  33 F6				xor		si,si
+0002  33 DB				xor		bx,bx
+0004  BF 00 00				mov		di,offset rows
+0007  B9 15 00				mov		cx,0x0015
+000A				L$1:
+000A  8B 84 00 00			mov		ax,data:years[si]
+000E  26 89 05				mov		es:[di],ax
+0011  8B 84 02 00			mov		ax,data:years+0x2[si]
+0015  26 89 45 02			mov		es:0x2[di],ax
+0019  8B 84 00 00			mov		ax,data:income[si]
+001D  8B 94 02 00			mov		dx,data:income+0x2[si]
+0021  26 89 45 05			mov		es:0x5[di],ax
+0025  26 89 55 07			mov		es:0x7[di],dx
+0029  8B 87 00 00			mov		ax,data:staff[bx]
+002D  26 89 45 0A			mov		es:0xa[di],ax
+0031  3B D0				cmp		dx,ax
+0033  73 19				jae		L$2
+0035  26 8B 45 05			mov		ax,es:0x5[di]
+
+Routine Size: 57 bytes,    Routine Base: code + 0000
+
+0039				divide_avg:
+0039  26 F7 75 0A			div		word ptr es:0xa[di]
+003D  26 89 45 0D			mov		es:0xd[di],ax
+0041  83 C6 04				add		si,0x0004
+0044  83 C3 02				add		bx,0x0002
+0047  83 C7 10				add		di,0x0010
+004A  E2 BE				loop		L$1
+004C  F8				clc
+004D  C3				ret
+004E				L$2:
+004E  F9				stc
+004F  C3				ret
+
+Routine Size: 23 bytes,    Routine Base: code + 0039
+
+No disassembly errors

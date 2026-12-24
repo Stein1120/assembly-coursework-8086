@@ -29,5 +29,6 @@ echo Assembly course - 8086 DOS laboratory
 echo Programs: HELLO, ASCLOOP, ASCJCC, SUMREG, SUMDATA, SUMSTACK, SUMINPUT
 echo Extra: HEXDEC, DECHEX. Debugger: Z:\DOS\DEBUG.EXE
 echo Assignments 4-7: CHECK9, FIB100, CALENDAR, CALMOD
+echo Assignments 8-9: SALARY, OVERFLOW. BIOS: BIOKEYS (Shift to exit)
 "@ | Set-Content -LiteralPath $config -Encoding ascii
 Start-Process -FilePath $DosBoxPath -ArgumentList @('-conf',('"'+$config+'"'),'-fastlaunch','-nopromptfolder') -WorkingDirectory $repoRoot -WindowStyle Normal

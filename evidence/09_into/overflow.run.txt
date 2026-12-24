@@ -1,0 +1,4 @@
+123 + 456: AX=0243 CF=0 OF=0 INT4=0 result=579
+32767 + 1: AX=8000 CF=0 OF=1 INT4=1 ERROR: signed overflow
+-1 + 1: AX=0000 CF=1 OF=0 INT4=0 result=0
+-32768 + -1: AX=7FFF CF=1 OF=1 INT4=1 ERROR: signed overflow

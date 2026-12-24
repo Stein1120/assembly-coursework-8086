@@ -1,0 +1,21 @@
+{
+  "cpu": "DOSBox-X normal/8086",
+  "passed": 13,
+  "failed": 0,
+  "sha256": "e89f6e1eeb01daad00199a0364a37727da7dd90b4314408db4de70b85ebb866d",
+  "checks": [
+    "LEFT DEBUG exit",
+    "RIGHT DEBUG exit",
+    "BOTH DEBUG exit",
+    "no INT 21h opcode in executable",
+    "LEFT Shift reaches exit",
+    "LEFT return address PSP:0",
+    "RIGHT Shift reaches exit",
+    "RIGHT return address PSP:0",
+    "BOTH Shift reaches exit",
+    "BOTH return address PSP:0",
+    "empty keyboard queue returns to poll",
+    "a, F1 skipped, 5, CR/LF, z with Ctrl flag",
+    "BIOS screen after echo"
+  ]
+}

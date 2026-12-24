@@ -34,4 +34,6 @@ try {
     Write-Host 'Built assignments 1-3 and the conversion exercise.'
     & python (Join-Path $PSScriptRoot 'build_4_7.py')
     if ($LASTEXITCODE -ne 0) { throw 'Assignments 4-7 build failed' }
+    & python (Join-Path $PSScriptRoot 'build_8_9.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Assignments 8-9 and BIOS build failed' }
 } finally { Pop-Location }

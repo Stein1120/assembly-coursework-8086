@@ -1,0 +1,65 @@
+Open Watcom Linker Version 2.0 beta Oct  1 2026 06:41:58 (64-bit)
+Copyright (c) 2002-2026 The Open Watcom Contributors. All Rights Reserved.
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       26/12/24 16:18:33
+Executable Image: bin/salary.exe
+creating a DOS executable
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+-------                =====          =====          =======         ====
+
+data                   DATA           AUTO           0000:0000       000000fb
+table                  DATA           AUTO           0010:0000       00000150
+stk                    STACK          AUTO           0025:0000       00001000
+code                   CODE           AUTO           0125:0000       00000102
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+-------        ======
+
+Module: build/lab89/salary.obj(build/lab89/salary.obj)
+0000:0000      years
+0000:0054      income
+0000:00a8      staff
+0010:0000      rows
+0125:0000*     start
+0125:000d*     filled
+0125:0012*     displayed
+Module: build/lab89/fill.obj(build/lab89/fill.obj)
+0125:0030      FillTable
+0125:0069*     divide_avg
+Module: build/lab89/show.obj(build/lab89/show.obj)
+0125:0080      ShowTable
+0125:00dd*     WriteDec
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  1000 (4096.)
+Memory size:  1352 (4946.)
+Entry point address: 0125:0000
+Link time: 00:00.07

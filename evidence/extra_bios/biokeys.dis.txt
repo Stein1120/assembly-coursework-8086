@@ -1,0 +1,59 @@
+Module: $PROJECT\src\extra_bios\biokeys.asm
+
+Segment: stk PARA USE16 00001000 bytes
+
+BSS Size: 4096 bytes
+
+Segment: code PARA USE16 0000003C bytes
+0000				start:
+0000  1E				push		ds
+0001  33 C0				xor		ax,ax
+0003  50				push		ax
+0004  B4 0F				mov		ah,0x0f
+0006  CD 10				int		0x10
+0008  B3 07				mov		bl,0x07
+
+Routine Size: 10 bytes,    Routine Base: code + 0000
+
+000A				poll:
+000A  B4 02				mov		ah,0x02
+000C  CD 16				int		0x16
+000E  A8 03				test		al,0x03
+0010  75 1E				jne		leave_keys
+0012  B4 01				mov		ah,0x01
+0014  CD 16				int		0x16
+0016  74 F2				je		poll
+
+Routine Size: 14 bytes,    Routine Base: code + 000A
+
+0018				readkey:
+0018  32 E4				xor		ah,ah
+001A  CD 16				int		0x16
+001C  0A C0				or		al,al
+001E  74 EA				je		poll
+0020  3C 0D				cmp		al,0x0d
+0022  75 06				jne		echo_key
+0024  B4 0E				mov		ah,0x0e
+0026  CD 10				int		0x10
+0028  B0 0A				mov		al,0x0a
+
+Routine Size: 18 bytes,    Routine Base: code + 0018
+
+002A				echo_key:
+002A  B4 0E				mov		ah,0x0e
+002C  CD 10				int		0x10
+002E  EB DA				jmp		poll
+
+Routine Size: 6 bytes,    Routine Base: code + 002A
+
+0030				leave_keys:
+0030  B8 0D 0E				mov		ax,0x0e0d
+0033  CD 10				int		0x10
+0035  B0 0A				mov		al,0x0a
+0037  B4 0E				mov		ah,0x0e
+0039  CD 10				int		0x10
+003B  CB				retf
+
+Routine Size: 12 bytes,    Routine Base: code + 0030
+
+No disassembly errors

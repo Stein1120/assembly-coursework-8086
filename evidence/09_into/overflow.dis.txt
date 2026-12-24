@@ -1,0 +1,370 @@
+Module: $PROJECT\src\09_into\overflow.c
+GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
+
+Segment: _TEXT BYTE USE16 000002B9 bytes
+0000				on_overflow_:
+0000  50				push		ax
+0001  51				push		cx
+0002  52				push		dx
+0003  53				push		bx
+0004  54				push		sp
+0005  55				push		bp
+0006  56				push		si
+0007  57				push		di
+0008  1E				push		ds
+0009  06				push		es
+000A  50				push		ax
+000B  50				push		ax
+000C  89 E5				mov		bp,sp
+000E  81 EC 02 00			sub		sp,0x0002
+0012  FC				cld
+0013  B8 00 00				mov		ax,DGROUP:CONST
+0016  8E D8				mov		ds,ax
+0018  FF 06 00 00			inc		word ptr _hits
+001C  89 EC				mov		sp,bp
+001E  58				pop		ax
+001F  58				pop		ax
+0020  07				pop		es
+0021  1F				pop		ds
+0022  5F				pop		di
+0023  5E				pop		si
+0024  5D				pop		bp
+0025  5B				pop		bx
+0026  5B				pop		bx
+0027  5A				pop		dx
+0028  59				pop		cx
+0029  58				pop		ax
+002A  CF				iret
+
+Routine Size: 43 bytes,    Routine Base: _TEXT + 0000
+
+002B				checked_add_:
+002B  53				push		bx
+002C  51				push		cx
+002D  56				push		si
+002E  57				push		di
+002F  55				push		bp
+0030  89 E5				mov		bp,sp
+0032  81 EC 06 00			sub		sp,0x0006
+0036  89 46 FA				mov		-0x6[bp],ax
+0039  89 56 FC				mov		-0x4[bp],dx
+003C  8B 86 FA FF			mov		ax,-0x6[bp]
+0040  03 86 FC FF			add		ax,-0x4[bp]
+0044  CE				into
+0045  9C				pushf
+0046  8F 06 00 00			pop		word ptr _saved_flags
+004A  A3 00 00				mov		_result_bits,ax
+004D  89 EC				mov		sp,bp
+004F  5D				pop		bp
+0050  5F				pop		di
+0051  5E				pop		si
+0052  59				pop		cx
+0053  5B				pop		bx
+0054  C3				ret
+0055				demonstrate_:
+0055  53				push		bx
+0056  51				push		cx
+0057  56				push		si
+0058  57				push		di
+0059  55				push		bp
+005A  89 E5				mov		bp,sp
+005C  81 EC 10 00			sub		sp,0x0010
+0060  89 46 FE				mov		-0x2[bp],ax
+0063  89 56 F6				mov		-0xa[bp],dx
+0066  B8 04 00				mov		ax,0x0004
+0069  E8 00 00				call		_dos_getvect_
+006C  89 C3				mov		bx,ax
+006E  89 D0				mov		ax,dx
+0070  89 5E F2				mov		-0xe[bp],bx
+0073  89 46 F4				mov		-0xc[bp],ax
+0076  C7 06 00 00 00 00			mov		word ptr _hits,0x0000
+007C  B9 00 00				mov		cx,seg on_overflow_
+007F  BB 00 00				mov		bx,offset on_overflow_
+0082  89 D8				mov		ax,bx
+0084  BA 04 00				mov		dx,0x0004
+0087  89 C3				mov		bx,ax
+0089  89 D0				mov		ax,dx
+008B  E8 00 00				call		_dos_setvect_
+008E  8B 56 F6				mov		dx,-0xa[bp]
+0091  8B 46 FE				mov		ax,-0x2[bp]
+0094  E8 00 00				call		checked_add_
+0097  8B 46 F2				mov		ax,-0xe[bp]
+009A  8B 4E F4				mov		cx,-0xc[bp]
+009D  BA 04 00				mov		dx,0x0004
+00A0  89 C3				mov		bx,ax
+00A2  89 D0				mov		ax,dx
+00A4  E8 00 00				call		_dos_setvect_
+00A7  B8 04 00				mov		ax,0x0004
+00AA  E8 00 00				call		_dos_getvect_
+00AD  89 C3				mov		bx,ax
+00AF  89 D0				mov		ax,dx
+00B1  89 DA				mov		dx,bx
+00B3  89 C1				mov		cx,ax
+00B5  8B 5E F2				mov		bx,-0xe[bp]
+00B8  8B 46 F4				mov		ax,-0xc[bp]
+00BB  39 C1				cmp		cx,ax
+00BD  74 03				je		L$1
+00BF  E9 07 00				jmp		L$2
+00C2				L$1:
+00C2  39 DA				cmp		dx,bx
+00C4  75 03				jne		L$2
+00C6  E9 11 00				jmp		L$3
+00C9				L$2:
+00C9  BA 1C 00				mov		dx,offset ___iob+0x1c
+00CC  B8 00 00				mov		ax,offset DGROUP:L$36
+00CF  E8 00 00				call		fputs_
+00D2  C7 46 FA 02 00			mov		word ptr -0x6[bp],0x0002
+00D7  E9 76 00				jmp		L$12
+00DA				L$3:
+00DA  A1 00 00				mov		ax,_saved_flags
+00DD  25 01 00				and		ax,0x0001
+00E0  89 46 FC				mov		-0x4[bp],ax
+00E3  B1 0B				mov		cl,0x0b
+00E5  A1 00 00				mov		ax,_saved_flags
+00E8  D3 E8				shr		ax,cl
+00EA  25 01 00				and		ax,0x0001
+00ED  89 46 F8				mov		-0x8[bp],ax
+00F0  A1 00 00				mov		ax,_hits
+00F3  50				push		ax
+00F4  FF 76 F8				push		word ptr -0x8[bp]
+00F7  FF 76 FC				push		word ptr -0x4[bp]
+00FA  FF 36 00 00			push		word ptr _result_bits
+00FE  FF 76 F6				push		word ptr -0xa[bp]
+0101  FF 76 FE				push		word ptr -0x2[bp]
+0104  B8 18 00				mov		ax,offset DGROUP:L$37
+0107  50				push		ax
+0108  E8 00 00				call		printf_
+010B  83 C4 0E				add		sp,0x000e
+010E  83 3E 00 00 00			cmp		word ptr _hits,0x0000
+0113  74 03				je		L$4
+0115  E9 02 00				jmp		L$5
+0118				L$4:
+0118  EB 09				jmp		L$6
+011A				L$5:
+011A  B8 3E 00				mov		ax,offset DGROUP:L$38
+011D  E8 00 00				call		puts_
+0120  E9 0E 00				jmp		L$7
+0123				L$6:
+0123  FF 36 00 00			push		word ptr _result_bits
+0127  B8 55 00				mov		ax,offset DGROUP:L$39
+012A  50				push		ax
+012B  E8 00 00				call		printf_
+012E  83 C4 04				add		sp,0x0004
+0131				L$7:
+0131  A1 00 00				mov		ax,_hits
+0134  3B 46 F8				cmp		ax,-0x8[bp]
+0137  75 03				jne		L$8
+0139  E9 02 00				jmp		L$9
+013C				L$8:
+013C  EB 07				jmp		L$10
+013E				L$9:
+013E  C7 46 F0 00 00			mov		word ptr -0x10[bp],0x0000
+0143  EB 05				jmp		L$11
+0145				L$10:
+0145  C7 46 F0 02 00			mov		word ptr -0x10[bp],0x0002
+014A				L$11:
+014A  8B 46 F0				mov		ax,-0x10[bp]
+014D  89 46 FA				mov		-0x6[bp],ax
+0150				L$12:
+0150  8B 46 FA				mov		ax,-0x6[bp]
+0153  89 EC				mov		sp,bp
+0155  5D				pop		bp
+0156  5F				pop		di
+0157  5E				pop		si
+0158  59				pop		cx
+0159  5B				pop		bx
+015A  C3				ret
+015B				parse_:
+015B  53				push		bx
+015C  51				push		cx
+015D  56				push		si
+015E  57				push		di
+015F  55				push		bp
+0160  89 E5				mov		bp,sp
+0162  81 EC 0C 00			sub		sp,0x000c
+0166  89 46 FC				mov		-0x4[bp],ax
+0169  89 56 F8				mov		-0x8[bp],dx
+016C  E8 00 00				call		__get_errno_ptr_
+016F  89 C3				mov		bx,ax
+0171  C7 07 00 00			mov		word ptr [bx],0x0000
+0175  BB 0A 00				mov		bx,0x000a
+0178  8D 56 FA				lea		dx,-0x6[bp]
+017B  8B 46 FC				mov		ax,-0x4[bp]
+017E  E8 00 00				call		strtol_
+0181  89 C3				mov		bx,ax
+0183  89 D0				mov		ax,dx
+0185  89 5E F4				mov		-0xc[bp],bx
+0188  89 46 F6				mov		-0xa[bp],ax
+018B  E8 00 00				call		__get_errno_ptr_
+018E  89 C3				mov		bx,ax
+0190  83 3F 00				cmp		word ptr [bx],0x0000
+0193  74 03				je		L$13
+0195  E9 08 00				jmp		L$14
+0198				L$13:
+0198  8B 5E FA				mov		bx,-0x6[bp]
+019B  3B 5E FC				cmp		bx,-0x4[bp]
+019E  75 03				jne		L$15
+01A0				L$14:
+01A0  E9 08 00				jmp		L$16
+01A3				L$15:
+01A3  8B 5E FA				mov		bx,-0x6[bp]
+01A6  80 3F 00				cmp		byte ptr [bx],0x00
+01A9  74 03				je		L$17
+01AB				L$16:
+01AB  E9 13 00				jmp		L$18
+01AE				L$17:
+01AE  83 7E F6 FF			cmp		word ptr -0xa[bp],0xffff
+01B2  7C 0D				jl		L$18
+01B4  83 7E F6 FF			cmp		word ptr -0xa[bp],0xffff
+01B8  75 0A				jne		L$19
+01BA  81 7E F4 00 80			cmp		word ptr -0xc[bp],0x8000
+01BF  73 03				jae		L$19
+01C1				L$18:
+01C1  E9 16 00				jmp		L$21
+01C4				L$19:
+01C4  83 7E F6 00			cmp		word ptr -0xa[bp],0x0000
+01C8  7F 10				jg		L$21
+01CA  83 7E F6 00			cmp		word ptr -0xa[bp],0x0000
+01CE  74 03				je		L$20
+01D0  E9 0F 00				jmp		L$22
+01D3				L$20:
+01D3  81 7E F4 FF 7F			cmp		word ptr -0xc[bp],0x7fff
+01D8  76 08				jbe		L$22
+01DA				L$21:
+01DA  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+01DF  E9 0D 00				jmp		L$23
+01E2				L$22:
+01E2  8B 46 F4				mov		ax,-0xc[bp]
+01E5  8B 5E F8				mov		bx,-0x8[bp]
+01E8  89 07				mov		[bx],ax
+01EA  C7 46 FE 01 00			mov		word ptr -0x2[bp],0x0001
+01EF				L$23:
+01EF  8B 46 FE				mov		ax,-0x2[bp]
+01F2  89 EC				mov		sp,bp
+01F4  5D				pop		bp
+01F5  5F				pop		di
+01F6  5E				pop		si
+01F7  59				pop		cx
+01F8  5B				pop		bx
+01F9  C3				ret
+
+Routine Size: 463 bytes,    Routine Base: _TEXT + 002B
+
+01FA				main_:
+01FA  53				push		bx
+01FB  51				push		cx
+01FC  56				push		si
+01FD  57				push		di
+01FE  55				push		bp
+01FF  89 E5				mov		bp,sp
+0201  81 EC 0A 00			sub		sp,0x000a
+0205  89 46 F6				mov		-0xa[bp],ax
+0208  89 56 F8				mov		-0x8[bp],dx
+020B  83 7E F6 01			cmp		word ptr -0xa[bp],0x0001
+020F  75 03				jne		L$24
+0211  E9 03 00				jmp		L$25
+0214				L$24:
+0214  E9 4E 00				jmp		L$29
+0217				L$25:
+0217  BA C8 01				mov		dx,0x01c8
+021A  B8 7B 00				mov		ax,0x007b
+021D  E8 00 00				call		demonstrate_
+0220  85 C0				test		ax,ax
+0222  74 08				je		L$26
+0224  C7 46 FA 02 00			mov		word ptr -0x6[bp],0x0002
+0229  E9 82 00				jmp		L$35
+022C				L$26:
+022C  BA 01 00				mov		dx,0x0001
+022F  B8 FF 7F				mov		ax,0x7fff
+0232  E8 00 00				call		demonstrate_
+0235  85 C0				test		ax,ax
+0237  74 08				je		L$27
+0239  C7 46 FA 02 00			mov		word ptr -0x6[bp],0x0002
+023E  E9 6D 00				jmp		L$35
+0241				L$27:
+0241  BA 01 00				mov		dx,0x0001
+0244  B8 FF FF				mov		ax,0xffff
+0247  E8 00 00				call		demonstrate_
+024A  85 C0				test		ax,ax
+024C  74 08				je		L$28
+024E  C7 46 FA 02 00			mov		word ptr -0x6[bp],0x0002
+0253  E9 58 00				jmp		L$35
+0256				L$28:
+0256  BA FF FF				mov		dx,0xffff
+0259  B8 00 80				mov		ax,0x8000
+025C  E8 00 00				call		demonstrate_
+025F  89 46 FA				mov		-0x6[bp],ax
+0262  E9 49 00				jmp		L$35
+0265				L$29:
+0265  83 7E F6 03			cmp		word ptr -0xa[bp],0x0003
+0269  74 03				je		L$30
+026B  E9 10 00				jmp		L$31
+026E				L$30:
+026E  8D 56 FC				lea		dx,-0x4[bp]
+0271  8B 5E F8				mov		bx,-0x8[bp]
+0274  8B 47 02				mov		ax,0x2[bx]
+0277  E8 00 00				call		parse_
+027A  85 C0				test		ax,ax
+027C  75 03				jne		L$32
+027E				L$31:
+027E  E9 13 00				jmp		L$33
+0281				L$32:
+0281  8D 56 FE				lea		dx,-0x2[bp]
+0284  8B 5E F8				mov		bx,-0x8[bp]
+0287  8B 47 04				mov		ax,0x4[bx]
+028A  E8 00 00				call		parse_
+028D  85 C0				test		ax,ax
+028F  74 03				je		L$33
+0291  E9 0E 00				jmp		L$34
+0294				L$33:
+0294  B8 60 00				mov		ax,offset DGROUP:L$40
+0297  E8 00 00				call		puts_
+029A  C7 46 FA 01 00			mov		word ptr -0x6[bp],0x0001
+029F  E9 0C 00				jmp		L$35
+02A2				L$34:
+02A2  8B 56 FE				mov		dx,-0x2[bp]
+02A5  8B 46 FC				mov		ax,-0x4[bp]
+02A8  E8 00 00				call		demonstrate_
+02AB  89 46 FA				mov		-0x6[bp],ax
+02AE				L$35:
+02AE  8B 46 FA				mov		ax,-0x6[bp]
+02B1  89 EC				mov		sp,bp
+02B3  5D				pop		bp
+02B4  5F				pop		di
+02B5  5E				pop		si
+02B6  59				pop		cx
+02B7  5B				pop		bx
+02B8  C3				ret
+
+Routine Size: 191 bytes,    Routine Base: _TEXT + 01FA
+
+No disassembly errors
+
+Segment: CONST WORD USE16 00000089 bytes
+0000				L$36:
+0000  56 65 63 74 6F 72 20 72 65 73 74 6F 72 65 20 66 Vector restore f
+0010  61 69 6C 65 64 2E 0A 00                         ailed...
+0018				L$37:
+0018  25 64 20 2B 20 25 64 3A 20 41 58 3D 25 30 34 58 %d + %d: AX=%04X
+0028  20 43 46 3D 25 75 20 4F 46 3D 25 75 20 49 4E 54  CF=%u OF=%u INT
+0038  34 3D 25 75 20 00                               4=%u .
+003E				L$38:
+003E  45 52 52 4F 52 3A 20 73 69 67 6E 65 64 20 6F 76 ERROR: signed ov
+004E  65 72 66 6C 6F 77 00                            erflow.
+0055				L$39:
+0055  72 65 73 75 6C 74 3D 25 64 0A 00                result=%d..
+0060				L$40:
+0060  55 73 61 67 65 3A 20 6F 76 65 72 66 6C 6F 77 20 Usage: overflow
+0070  3C 61 3E 20 3C 62 3E 20 20 28 2D 33 32 37 36 38 <a> <b>  (-32768
+0080  2E 2E 33 32 37 36 37 29 00                      ..32767).
+
+Segment: CONST2 WORD USE16 00000000 bytes
+
+Segment: _DATA WORD USE16 00000000 bytes
+
+Segment: _BSS WORD USE16 00000006 bytes
+0000				_saved_flags:
+0002				_hits:
+0004				_result_bits:
+
+BSS Size: 6 bytes

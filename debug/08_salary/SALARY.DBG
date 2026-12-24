@@ -1,0 +1,14 @@
+u 0 16
+u 30 7f
+g 69
+r
+t
+r
+g d
+r
+d es:0 l 150
+g 12
+r
+d b800:a0 l d20
+g
+q

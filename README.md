@@ -1,6 +1,8 @@
-# 汇编语言作业 1-7
+# 汇编语言作业 1-9
 
-按课程图片完成第 1-7 次作业，另附进制转换课堂练习。姓名：丁子峻，学号：2454357。源码使用 8086 指令、16 位 DOS EXE 和 INT 21H。
+丁子峻　2454357　｜　8086 汇编语言及系统程序设计
+
+第 1–9 次作业及进制转换、BIOS 中断两次课堂练习。使用 Open Watcom 构建 16 位 DOS EXE，在 DOSBox-X 中运行。
 
 ## 提交内容
 
@@ -13,11 +15,34 @@
 | 5 递归 Fibonacci | `src/05_fibonacci/fib100.asm`、`fib100.c` | `bin/fib100.exe`、`c5fib.exe` | [作业5说明](docs/05_fibonacci.md)，`evidence/05_fibonacci/` |
 | 6 两个代码段的月历 | `src/06_calendar/calendar.asm`、`calendar.c` | `bin/calendar.exe`、`c6cal.exe` | [作业6说明](docs/06_calendar.md)，`evidence/06_calendar/` |
 | 7 四模块月历与宏 | `src/07_modules/` 下四个 ASM 及两个 INC | `bin/calmod.exe` | [作业7说明](docs/07_modules.md)，`evidence/07_modules/` |
-| 课堂练习 | `src/extra_conversion/hexdec.asm`、`dechex.asm` | `bin/hexdec.exe`、`dechex.exe` | 本文使用说明及 `evidence/test-results.json` |
+| 8 工资计算 | [三个汇编模块](src/08_salary/) | `bin/salary.exe` | [工资表、除法与显存核对](docs/08_salary.md) |
+| 9 溢出中断 | [C 与内联汇编](src/09_into/overflow.c) | `bin/overflow.exe` | [INTO、标志和中断栈](docs/09_into.md) |
+| 课堂练习 · BIOS | [键盘与显示](src/extra_bios/biokeys.asm) | `bin/biokeys.exe` | [Shift 退出及回显](docs/extra_bios.md) |
+| 课堂练习 · 进制转换 | `src/extra_conversion/hexdec.asm`、`dechex.asm` | `bin/hexdec.exe`、`dechex.exe` | 本文使用说明及 `evidence/test-results.json` |
 
 `src/common/io.inc` 和 `io_data.inc` 是求和、进制转换的公共依赖，提交这些程序时必须带上。`submissions/` 提供按作业拆分的 ZIP，包含各自必需文件。未将教师提供的 PDF、截图、第三方工具包纳入 Git。
 
 第 4-7 次作业依赖 `src/common/labio.inc`。对应提交包为 `04_table.zip`、`05_fibonacci.zip`、`06_calendar.zip`、`07_modules.zip`；原有 `04_conversion.zip` 是补充课堂练习，不是第 4 次作业。
+
+## 第 8、9 次作业及 BIOS 课堂练习
+
+双击 **Start-DOS.cmd** 后，在 DOSBox-X 内分别执行下列命令。
+
+| 命令 | 观察内容 | 单独提交 |
+|---|---|---|
+| `salary` | 1975–1995 年的四列红色报表 | [08_salary.zip](submissions/08_salary.zip) |
+| `overflow` | 四组 CF、OF 演示。也可输入 `overflow 32767 1` | [09_into.zip](submissions/09_into.zip) |
+| `biokeys` | 输入字符并回显，按左或右 Shift 退出 | [extra_bios.zip](submissions/extra_bios.zip) |
+
+在仓库根目录运行以下命令可重建、核查和打包本批作业。首次配置请先运行 `./scripts/setup.ps1`。
+
+```powershell
+python scripts/build_8_9.py
+python scripts/verify_8_9.py
+python scripts/package_8_9.py
+```
+
+DOSBox-X 使用 normal/8086，244 个检查点全部通过，包括 6 份 DEBUG 记录。[工资表 50 项](evidence/08_salary/tests.json)逐行核对数据段记录和文本显存，[溢出中断 181 项](evidence/09_into/tests.json)核对结果、标志和向量恢复，[BIOS 13 项](evidence/extra_bios/tests.json)检查回显、空队列、Shift 状态及禁用指令。键盘测试由 DEBUG 在模拟器内设置 BIOS 数据区，未测试实体键盘。第 9 次用 16 位 Open Watcom C 的内联汇编和中断扩展。早期的 MASM 批处理仅供前几次作业参考。
 
 ## 第 4-7 次作业的运行与复现
 
@@ -98,7 +123,7 @@ python ./scripts/annotate.py
 
 ```powershell
 git status
-git add src bin reports evidence debug scripts README.md Readme.txt submissions
+git add src bin docs reports evidence debug scripts README.md Readme.txt submissions
 git commit -m "Update assembly coursework"
 git push
 ```

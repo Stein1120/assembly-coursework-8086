@@ -1,0 +1,80 @@
+-u 10 5d
+0E02:0010 50                PUSH    AX
+0E02:0011 51                PUSH    CX
+0E02:0012 52                PUSH    DX
+0E02:0013 53                PUSH    BX
+0E02:0014 54                PUSH    SP
+0E02:0015 55                PUSH    BP
+0E02:0016 56                PUSH    SI
+0E02:0017 57                PUSH    DI
+0E02:0018 1E                PUSH    DS
+0E02:0019 06                PUSH    ES
+0E02:001A 50                PUSH    AX
+0E02:001B 50                PUSH    AX
+0E02:001C 89E5              MOV     BP,SP
+0E02:001E 81EC0200          SUB     SP,0002
+0E02:0022 FC                CLD
+0E02:0023 B86410            MOV     AX,1064
+0E02:0026 8ED8              MOV     DS,AX
+0E02:0028 FF066C04          INC     WORD PTR [046C]
+0E02:002C 89EC              MOV     SP,BP
+0E02:002E 58                POP     AX
+0E02:002F 58                POP     AX
+0E02:0030 07                POP     ES
+0E02:0031 1F                POP     DS
+0E02:0032 5F                POP     DI
+0E02:0033 5E                POP     SI
+0E02:0034 5D                POP     BP
+0E02:0035 5B                POP     BX
+0E02:0036 5B                POP     BX
+0E02:0037 5A                POP     DX
+0E02:0038 59                POP     CX
+0E02:0039 58                POP     AX
+0E02:003A CF                IRET
+0E02:003B 53                PUSH    BX
+0E02:003C 51                PUSH    CX
+0E02:003D 56                PUSH    SI
+0E02:003E 57                PUSH    DI
+0E02:003F 55                PUSH    BP
+0E02:0040 89E5              MOV     BP,SP
+0E02:0042 81EC0600          SUB     SP,0006
+0E02:0046 8946FA            MOV     [BP-06],AX
+0E02:0049 8956FC            MOV     [BP-04],DX
+0E02:004C 8B86FAFF          MOV     AX,[BP+FFFA]
+0E02:0050 0386FCFF          ADD     AX,[BP+FFFC]
+0E02:0054 CE                INTO
+0E02:0055 9C                PUSHF
+0E02:0056 8F066A04          POP     WORD PTR [046A]
+0E02:005A A36E04            MOV     [046E],AX
+0E02:005D 89EC              MOV     SP,BP
+-d 0:10 l 4
+0000:0010  0E 00 70 00            -                        ..p.
+-g 54
+AX=0000 BX=0010 CX=0E02 DX=0001 SP=154A BP=1550 SI=0595 DI=058E
+DS=1064 ES=0070 SS=1064 CS=0E02 IP=0054 NV UP EI PL ZR AC PE CY
+0E02:0054 CE                INTO
+-r
+AX=0000 BX=0010 CX=0E02 DX=0001 SP=154A BP=1550 SI=0595 DI=058E
+DS=1064 ES=0070 SS=1064 CS=0E02 IP=0054 NV UP EI PL ZR AC PE CY
+0E02:0054 CE                INTO
+-d 0:10 l 4
+0000:0010  10 00 02 0E            -                        ....
+-g 55
+AX=0000 BX=0010 CX=0E02 DX=0001 SP=154A BP=1550 SI=0595 DI=058E
+DS=1064 ES=0070 SS=1064 CS=0E02 IP=0055 NV UP EI PL ZR AC PE CY
+0E02:0055 9C                PUSHF
+-r
+AX=0000 BX=0010 CX=0E02 DX=0001 SP=154A BP=1550 SI=0595 DI=058E
+DS=1064 ES=0070 SS=1064 CS=0E02 IP=0055 NV UP EI PL ZR AC PE CY
+0E02:0055 9C                PUSHF
+-g b7
+AX=2504 BX=000E CX=0070 DX=0004 SP=155C BP=156C SI=0595 DI=058E
+DS=1064 ES=0070 SS=1064 CS=0E02 IP=00B7 NV UP EI PL ZR AC PE CY
+0E02:00B7 B80400            MOV     AX,0004
+-d 0:10 l 4
+0000:0010  0E 00 70 00            -                        ..p.
+-g
+-1 + 1: AX=0000 CF=1 OF=0 INT4=0 result=0
+
+Program terminated normally (0000)
+-q

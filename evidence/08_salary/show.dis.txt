@@ -1,0 +1,82 @@
+Module: $PROJECT\src\08_salary\show.asm
+
+Segment: table PARA USE16 00000000 bytes
+
+Segment: code PARA USE16 00000082 bytes
+0000				ShowTable:
+0000  1E				push		ds
+0001  06				push		es
+0002  B8 03 00				mov		ax,0x0003
+0005  CD 10				int		0x10
+0007  1F				pop		ds
+0008  B8 00 B8				mov		ax,0xb800
+000B  8E C0				mov		es,ax
+000D  FC				cld
+000E  BE 00 00				mov		si,offset rows
+0011  BD AA 00				mov		bp,0x00aa
+0014  B9 15 00				mov		cx,0x0015
+0017				L$1:
+0017  8B FD				mov		di,bp
+0019  B4 0C				mov		ah,0x0c
+001B  51				push		cx
+001C  B9 04 00				mov		cx,0x0004
+001F				L$2:
+001F  AC				lodsb
+0020  AB				stosw
+0021  E2 FC				loop		L$2
+0023  59				pop		cx
+0024  83 EE 04				sub		si,0x0004
+0027  8D 7E 28				lea		di,0x28[bp]
+002A  8B 44 05				mov		ax,0x5[si]
+002D  8B 54 07				mov		dx,0x7[si]
+0030  E8 2A 00				call		WriteDec
+0033  8D 7E 50				lea		di,0x50[bp]
+0036  8B 44 0A				mov		ax,0xa[si]
+0039  33 D2				xor		dx,dx
+003B  E8 1F 00				call		WriteDec
+003E  8D 7E 78				lea		di,0x78[bp]
+0041  8B 44 0D				mov		ax,0xd[si]
+0044  33 D2				xor		dx,dx
+0046  E8 14 00				call		WriteDec
+0049  83 C6 10				add		si,0x0010
+004C  81 C5 A0 00			add		bp,0x00a0
+0050  E2 C5				loop		L$1
+0052  BA 00 17				mov		dx,0x1700
+0055  B7 00				mov		bh,0x00
+0057  B4 02				mov		ah,0x02
+0059  CD 10				int		0x10
+005B  1F				pop		ds
+005C  C3				ret
+
+Routine Size: 93 bytes,    Routine Base: code + 0000
+
+005D				WriteDec:
+005D  56				push		si
+005E  51				push		cx
+005F  33 C9				xor		cx,cx
+0061  BB 0A 00				mov		bx,0x000a
+0064				L$3:
+0064  8B F0				mov		si,ax
+0066  8B C2				mov		ax,dx
+0068  33 D2				xor		dx,dx
+006A  F7 F3				div		bx
+006C  96				xchg		ax,si
+006D  F7 F3				div		bx
+006F  52				push		dx
+0070  41				inc		cx
+0071  8B D6				mov		dx,si
+0073  0B F0				or		si,ax
+0075  75 ED				jne		L$3
+0077				L$4:
+0077  58				pop		ax
+0078  04 30				add		al,0x30
+007A  B4 0C				mov		ah,0x0c
+007C  AB				stosw
+007D  E2 F8				loop		L$4
+007F  59				pop		cx
+0080  5E				pop		si
+0081  C3				ret
+
+Routine Size: 37 bytes,    Routine Base: code + 005D
+
+No disassembly errors

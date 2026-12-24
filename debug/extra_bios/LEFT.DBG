@@ -1,0 +1,30 @@
+u 0 3b
+g a
+r
+e 40:17 04
+e 40:1a 1e 00 28 00 61 1e 00 3b 35 06 0d 1c 7a 2c
+g 2a
+r
+g a
+r
+g 2a
+r
+g a
+r
+g 2a
+r
+g a
+r
+g 2a
+r
+g a
+r
+d b800:0 l 10
+d b800:a0 l 10
+e 40:17 02
+g 30
+r
+e 40:17 00
+d ss:sp l 4
+g
+q
